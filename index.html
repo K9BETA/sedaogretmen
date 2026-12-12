@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>seda öğretmen. — 7. Sınıf Matematik: Cisimlerin Farklı Yönlerden Görünümleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); }
+        .notebook-grid {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(to right, rgba(79, 70, 229, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(79, 70, 229, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @keyframes flyIn {
+            0% { transform: translateY(-35px) scale(0.65); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes slideTo2D {
+            0% { transform: translateX(-50px) scale(0.85); opacity: 0.2; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+        @keyframes popBadge {
+            0% { transform: scale(0.7); opacity: 0; }
+            70% { transform: scale(1.06); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .anim-cube { animation: flyIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+        .anim-proj { animation: slideTo2D 0.65s ease-out both; }
+        .anim-badge { animation: popBadge 0.45s ease-out both; }
+        .shake-error { animation: shakeBox 0.35s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-screen w-screen overflow-hidden flex flex-col">
+
+    <!-- API KEY GİRİŞ EKRANI -->
+    <div id="api-key-gate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+        <div id="api-key-card" class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-center font-black text-3xl shadow-lg shadow-indigo-500/30">
+                s
+            </div>
+            <h2 class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-fuchsia-400 mb-1">
+                seda öğretmen.
+            </h2>
+            <p class="text-xs text-slate-400 mb-6">360° 3D Matematik Atölyesi Erişim Kontrolü</p>
+
+            <div class="text-left mb-4">
+                <label for="api-key-input" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    <i class="fa-solid fa-key text-amber-400 mr-1"></i> API Key Giriniz
+                </label>
+                <input type="password" id="api-key-input" placeholder="Erişim anahtarını yazın..." onkeydown="if(event.key==='Enter') verifyApiKey()"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500 transition">
+            </div>
+
+            <div id="api-key-error" class="hidden mb-4 p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
+                <i class="fa-solid fa-circle-exclamation mr-1"></i> Hatalı API Key! Erişim reddedildi.
+            </div>
+
+            <button onclick="verifyApiKey()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition">
+                <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Atölyeye Giriş Yap
+            </button>
+        </div>
+    </div>
+
+    <!-- SEDA ÖĞRETMEN ÜST MENÜ -->
+    <header class="h-16 bg-slate-950 border-b border-slate-800 px-4 flex items-center justify-between z-20 shrink-0">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white w-10 h-10 rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center font-black text-xl">
+                s
+            </div>
+            <div>
+                <h1 class="font-bold text-base md:text-lg text-white flex items-center gap-2">
+                    <span class="tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-fuchsia-400 font-black text-xl">seda öğretmen.</span>
+                    <span class="text-slate-600 hidden md:inline">|</span>
+                    <span class="hidden md:inline">7. Sınıf Matematik</span>
+                </h1>
+                <p class="text-xs text-slate-400 hidden sm:block">360° 3D Atölye • 2D→3D Dönüştürücü • Görsel Test</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-1.5 md:space-x-2">
+            <button onclick="switchTab('studio')" id="tab-studio" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition">
+                <i class="fa-solid fa-cube"></i> 3D Stüdyo
+            </button>
+            <button onclick="switchTab('builder')" id="tab-builder" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> 2D → 3D Oluştur
+            </button>
+            <button onclick="switchTab('video')" id="tab-video" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-circle-play text-rose-400"></i> Konu Anlatımı
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-shapes text-amber-400"></i> Görsel Test
+            </button>
+        </div>
+    </header>
+
+    <!-- ANA ALAN -->
+    <div class="flex-1 relative flex overflow-hidden">
+        <!-- 3D SAHNE -->
+        <div id="canvas-container" class="absolute inset-0 z-0"></div>
+        <!-- EKRAN ÜSTÜ ÇİZİM CANVAS -->
+        <canvas id="draw-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+        <!-- SOL KONTROL PANELİ -->
+        <div class="absolute top-4 left-4 z-20 flex flex-col space-y-3 w-64">
+            
+            <!-- Bakış Yönleri -->
+            <div class="glass p-3.5 rounded-2xl shadow-xl text-slate-800 border border-white/40">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase text-slate-500"><i class="fa-solid fa-compass text-indigo-600 mr-1"></i> Bakış Yönleri</span>
+                    <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">360° Serbest</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mb-2">Ekrana basılı tutup sürükleyerek modeli 360° çevirebilirsin.</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="setCameraView('front')" class="p-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition">Önden</button>
+                    <button onclick="setCameraView('top')" class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-xl text-xs font-bold transition">Üstten</button>
+                    <button onclick="setCameraView('right')" class="p-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold transition">Sağdan</button>
+                    <button onclick="setCameraView('left')" class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl text-xs font-bold transition">Soldan</button>
+                </div>
+                <button onclick="setCameraView('iso')" class="mt-1.5 w-full py-1.5 bg-slate-800 text-white rounded-xl text-xs font-semibold hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-rotate mr-1"></i> İzometrik Açıya Dön
+                </button>
+            </div>
+
+            <!-- Tahta Kalemi -->
+            <div class="glass p-3.5 rounded-2xl shadow-xl text-slate-800 border border-white/40">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase text-slate-500"><i class="fa-solid fa-pen text-indigo-600 mr-1"></i> Tahta Kalemi</span>
+                    <button onclick="clearDrawing()" class="text-[11px] text-rose-600 font-bold hover:underline">Temizle</button>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex gap-1.5">
+                        <button onclick="setPenColor('#ef4444')" class="w-5 h-5 rounded-full bg-red-500 border border-white shadow"></button>
+                        <button onclick="setPenColor('#2563eb')" class="w-5 h-5 rounded-full bg-blue-600 border border-white shadow"></button>
+                        <button onclick="setPenColor('#16a34a')" class="w-5 h-5 rounded-full bg-green-600 border border-white shadow"></button>
+                        <button onclick="setPenColor('#facc15')" class="w-5 h-5 rounded-full bg-yellow-400 border border-white shadow"></button>
+                    </div>
+                    <button onclick="toggleDrawMode()" id="btn-draw-toggle" class="px-3 py-1 bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition">
+                        Kalem: Kapalı
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAĞ PANEL -->
+        <div class="absolute top-4 right-4 z-20 flex flex-col space-y-2.5 w-72 max-h-[calc(100vh-5.5rem)] overflow-y-auto pr-0.5">
+
+            <!-- Küpler & 12 Renk Paleti -->
+            <div class="glass p-3 rounded-2xl shadow-xl text-slate-800 border border-white/40">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase text-slate-500">
+                        <i class="fa-solid fa-cubes text-emerald-600 mr-1"></i> Küpler
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button id="btn-undo-right" onclick="undoCubeAction()" title="Son İşlemi Geri Al" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 disabled:opacity-40 text-amber-900 rounded-lg text-xs font-extrabold border border-amber-300 transition flex items-center gap-1">
+                            <span>Geri</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button id="btn-redo-left" onclick="redoCubeAction()" title="Geri Alınan Küpü Geri Getir" class="px-2 py-1 bg-indigo-100 hover:bg-indigo-200 disabled:opacity-40 text-indigo-900 rounded-lg text-xs font-extrabold border border-indigo-300 transition flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-left"></i> <span>İleri</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                    <button id="mode-add-btn" onclick="setCubeToolMode('add')" class="py-1.5 px-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-plus"></i> Küp Koy
+                    </button>
+                    <button id="mode-del-btn" onclick="setCubeToolMode('delete')" class="py-1.5 px-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-eraser"></i> Tek Tıkla Sil
+                    </button>
+                </div>
+
+                <div class="mb-2.5">
+                    <span class="text-xs font-semibold text-slate-600 block mb-1.5">Küp Rengi Seç (12 Renk):</span>
+                    <div class="grid grid-cols-6 gap-1.5" id="cube-color-palette">
+                        <button onclick="selectCubeColor('#f43f5e', this)" title="Gül Kırmızısı" class="w-6 h-6 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-slate-800 transition"></button>
+                        <button onclick="selectCubeColor('#ef4444', this)" title="Kırmızı" class="w-6 h-6 rounded-full bg-red-600 transition"></button>
+                        <button onclick="selectCubeColor('#f97316', this)" title="Turuncu" class="w-6 h-6 rounded-full bg-orange-500 transition"></button>
+                        <button onclick="selectCubeColor('#eab308', this)" title="Sarı" class="w-6 h-6 rounded-full bg-yellow-500 transition"></button>
+                        <button onclick="selectCubeColor('#84cc16', this)" title="Fıstık Yeşili" class="w-6 h-6 rounded-full bg-lime-500 transition"></button>
+                        <button onclick="selectCubeColor('#10b981', this)" title="Zümrüt Yeşili" class="w-6 h-6 rounded-full bg-emerald-500 transition"></button>
+                        <button onclick="selectCubeColor('#14b8a6', this)" title="Turkuaz" class="w-6 h-6 rounded-full bg-teal-500 transition"></button>
+                        <button onclick="selectCubeColor('#06b6d4', this)" title="Camgöbeği" class="w-6 h-6 rounded-full bg-cyan-500 transition"></button>
+                        <button onclick="selectCubeColor('#3b82f6', this)" title="Mavi" class="w-6 h-6 rounded-full bg-blue-500 transition"></button>
+                        <button onclick="selectCubeColor('#6366f1', this)" title="İndigo" class="w-6 h-6 rounded-full bg-indigo-500 transition"></button>
+                        <button onclick="selectCubeColor('#a855f7', this)" title="Mor" class="w-6 h-6 rounded-full bg-purple-500 transition"></button>
+                        <button onclick="selectCubeColor('#ec4899', this)" title="Pembe" class="w-6 h-6 rounded-full bg-pink-500 transition"></button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-100 px-3 py-1 rounded-xl text-xs font-bold mb-1.5">
+                    <span>Toplam Küp:</span>
+                    <span id="cube-count" class="bg-indigo-600 text-white px-2 py-0.5 rounded-lg">0</span>
+                </div>
+                <button onclick="clearAllCubes()" class="w-full py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-xl text-xs font-bold transition">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Tüm Küpleri Temizle
+                </button>
+            </div>
+            
+            <!-- Genişletilmiş Hazır Modeller (8 Model) -->
+            <div class="glass p-3 rounded-2xl shadow-xl text-slate-800 border border-white/40">
+                <span class="text-xs font-bold uppercase text-slate-500 block mb-1.5"><i class="fa-solid fa-layer-group text-indigo-600 mr-1"></i> Hazır Modeller (8 Çeşit)</span>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="loadPreset('seda_kule')" class="p-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-xs font-bold text-left transition">
+                        ★ Renkli Kule
+                    </button>
+                    <button onclick="loadPreset('merdiven')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold text-left transition">
+                        Merdiven Yapı
+                    </button>
+                    <button onclick="loadPreset('l_blok')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold text-left transition">
+                        L-Blok Model
+                    </button>
+                    <button onclick="loadPreset('kopru')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold text-left transition">
+                        Köprü Model
+                    </button>
+                    <button onclick="loadPreset('piramit')" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-bold text-left transition">
+                        ▲ Piramit Yapı
+                    </button>
+                    <button onclick="loadPreset('arti_kule')" class="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold text-left transition">
+                        ✚ Artı Kule
+                    </button>
+                    <button onclick="loadPreset('tunel')" class="p-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl text-xs font-bold text-left transition">
+                        ⛩ Tünel Kemer
+                    </button>
+                    <button onclick="loadPreset('z_blok')" class="p-1.5 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 rounded-xl text-xs font-bold text-left transition">
+                        ⚡ Z-Blok Yapı
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canlı Renkli 2D İzdüşüm Kartı -->
+            <div class="glass p-3 rounded-2xl shadow-xl text-slate-800 border border-white/40">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold uppercase text-slate-500"><i class="fa-solid fa-border-all text-purple-600 mr-1"></i> Canlı 2D Görünüm</span>
+                    <span id="proj-title-badge" class="text-[11px] bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold">Önden Görünüm</span>
+                </div>
+
+                <div class="notebook-grid border-2 border-slate-300 rounded-xl p-2 flex items-center justify-center h-32 shadow-inner">
+                    <div id="live-2d-grid" class="grid grid-cols-5 gap-1"></div>
+                </div>
+
+                <label class="flex items-center gap-2 mt-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="chk-show-counts" onchange="update2DProjection()" class="rounded text-indigo-600">
+                    <span>Üstten görünümde kat sayılarını yaz</span>
+                </label>
+
+                <div class="grid grid-cols-4 gap-1 mt-2">
+                    <button onclick="setProjectionDir('front')" class="py-1 bg-rose-500 text-white rounded-lg text-xs font-bold">Ön</button>
+                    <button onclick="setProjectionDir('top')" class="py-1 bg-sky-500 text-white rounded-lg text-xs font-bold">Üst</button>
+                    <button onclick="setProjectionDir('right')" class="py-1 bg-emerald-500 text-white rounded-lg text-xs font-bold">Sağ</button>
+                    <button onclick="setProjectionDir('left')" class="py-1 bg-amber-500 text-white rounded-lg text-xs font-bold">Sol</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2D GÖRÜNÜMLERDEN 3D MODEL OLUŞTURUCU MODÜLÜ -->
+        <div id="view-builder" class="absolute inset-0 bg-slate-950/95 z-30 hidden flex items-center justify-center p-4 overflow-y-auto">
+            <div class="max-w-4xl w-full bg-white text-slate-800 rounded-3xl p-6 md:p-7 shadow-2xl my-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-black text-indigo-600 text-lg">seda öğretmen.</span>
+                        <span class="text-slate-300">|</span>
+                        <div>
+                            <h2 class="font-bold text-base md:text-lg text-slate-900">2D Görünümlerden Otomatik 3D Model Oluşturucu</h2>
+                            <p class="text-xs text-slate-500">Önden, arkadan, sağdan ve soldan görünümleri kareli tabloya işaretle, sistem 3D yapıyı otomatik inşa etsin!</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold">Kapat ✕</button>
+                </div>
+
+                <!-- 4 Yön 5x5 Izgara Alanı -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+                    <div class="notebook-grid p-3 rounded-2xl border-2 border-rose-200 flex flex-col items-center">
+                        <span class="text-xs font-extrabold bg-rose-600 text-white px-3 py-0.5 rounded-full mb-2">1. Önden Görünüm</span>
+                        <div id="grid-input-front" class="grid grid-cols-5 gap-1"></div>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Alt satır = Zemin kat</span>
+                    </div>
+
+                    <div class="notebook-grid p-3 rounded-2xl border-2 border-purple-200 flex flex-col items-center">
+                        <span class="text-xs font-extrabold bg-purple-600 text-white px-3 py-0.5 rounded-full mb-2">2. Arkadan Görünüm</span>
+                        <div id="grid-input-back" class="grid grid-cols-5 gap-1"></div>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Arka cephe hizası</span>
+                    </div>
+
+                    <div class="notebook-grid p-3 rounded-2xl border-2 border-emerald-200 flex flex-col items-center">
+                        <span class="text-xs font-extrabold bg-emerald-600 text-white px-3 py-0.5 rounded-full mb-2">3. Sağdan Görünüm</span>
+                        <div id="grid-input-right" class="grid grid-cols-5 gap-1"></div>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Sağ yan profil</span>
+                    </div>
+
+                    <div class="notebook-grid p-3 rounded-2xl border-2 border-amber-200 flex flex-col items-center">
+                        <span class="text-xs font-extrabold bg-amber-600 text-white px-3 py-0.5 rounded-full mb-2">4. Soldan Görünüm</span>
+                        <div id="grid-input-left" class="grid grid-cols-5 gap-1"></div>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Sol yan profil</span>
+                    </div>
+                </div>
+
+                <div id="builder-msg" class="hidden p-2.5 rounded-xl text-center text-xs font-bold mb-3"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex gap-2">
+                        <button onclick="fillSample2DBuilder()" class="px-4 py-2.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-sparkles mr-1"></i> Örnek Şablon Doldur
+                        </button>
+                        <button onclick="reset2DBuilderGrids()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-eraser mr-1"></i> Izgaraları Temizle
+                        </button>
+                    </div>
+                    <button onclick="build3DFrom2DViews()" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-cubes"></i> 3D Modeli Otomatik Oluştur!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTOMATİK ANİMASYONLU KONU ANLATIM VİDEOSU -->
+        <div id="view-video" class="absolute inset-0 bg-slate-950/95 z-30 hidden flex flex-col p-4 md:p-6">
+            <div id="video-fullscreen-wrapper" class="max-w-5xl mx-auto w-full flex-1 bg-white text-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col border-4 border-indigo-500/40">
+                
+                <div class="bg-slate-900 text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-3">
+                        <span class="font-black text-indigo-400 text-base">seda öğretmen.</span>
+                        <span class="bg-rose-600 px-3 py-0.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> OTOMATİK DERS VİDEOSU
+                        </span>
+                        <h2 class="hidden md:block font-bold text-sm text-slate-200">Cisimlerin Farklı Yönlerden Görünümleri</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-autoplay-toggle" onclick="toggleAutoPlay()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-forward"></i> Otomatik Geçiş: Açık
+                        </button>
+                        <button onclick="toggleFullscreenVideo()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-expand"></i> Tam Ekran
+                        </button>
+                        <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold transition">
+                            Kapat ✕
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 px-6 py-2 flex items-center gap-1.5 shrink-0" id="video-progress-bar"></div>
+                <div class="flex-1 notebook-grid relative p-6 flex flex-col md:flex-row items-center justify-around gap-6 overflow-y-auto" id="anim-stage"></div>
+
+                <div class="bg-slate-900 text-white px-6 py-4 shrink-0 border-t border-slate-800">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="anim-scene-badge" class="text-xs font-bold bg-indigo-600 px-2.5 py-0.5 rounded-full">Sahne 1 / 6</span>
+                                <span id="voice-indicator" class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-volume-high mr-1"></i> Sesli Anlatım Oynatılıyor...</span>
+                            </div>
+                            <p id="anim-subtitle" class="text-sm md:text-base font-medium text-slate-100 leading-snug"></p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="prevAnimScene()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold">
+                                <i class="fa-solid fa-backward-step mr-1"></i> Önceki
+                            </button>
+                            <button id="btn-pause-resume" onclick="togglePauseVideo()" class="px-4 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-xl text-xs font-bold">
+                                <i class="fa-solid fa-pause mr-1"></i> Duraklat
+                            </button>
+                            <button onclick="nextAnimScene()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold">
+                                Sonraki <i class="fa-solid fa-forward-step ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GÖRSEL ŞIKLI GÖRÜNÜM TESTİ (QUIZ) -->
+        <div id="view-quiz" class="absolute inset-0 bg-slate-950/95 z-30 hidden flex items-center justify-center p-4 overflow-y-auto">
+            <div class="max-w-3xl w-full bg-white text-slate-800 rounded-3xl p-6 md:p-7 shadow-2xl my-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-black text-indigo-600 text-lg">seda öğretmen.</span>
+                        <span class="text-slate-300">|</span>
+                        <div>
+                            <h2 class="font-bold text-base md:text-lg text-slate-900">Görsel Görünüm Kazanım Testi</h2>
+                            <p class="text-xs text-slate-500">3D şekli incele ve doğru 2D renkli görünüm kartını seç!</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="bg-amber-100 text-amber-900 font-extrabold text-xs px-3 py-1.5 rounded-xl border border-amber-300">Puan: <span id="quiz-score">0</span></span>
+                        <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold">Dön</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-5 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-4">
+                    <div class="notebook-grid border-2 border-indigo-200 rounded-2xl p-3 flex flex-col items-center justify-center shrink-0 shadow-inner bg-white">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">3D Yapı Modeli</span>
+                        <svg id="quiz-3d-svg" width="160" height="145" viewBox="0 0 180 165"></svg>
+                        <div class="flex gap-3 text-[10px] font-bold mt-1">
+                            <span class="text-rose-600">↙ Ön</span>
+                            <span class="text-sky-600">↓ Üst</span>
+                            <span class="text-emerald-600">↘ Sağ</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <span id="quiz-q-badge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-2"></span>
+                        <p id="quiz-q-title" class="font-bold text-base md:text-lg text-slate-900 leading-snug"></p>
+                        <p class="text-xs text-slate-500 mt-1.5">İpucu: Ok yönünden bakıldığında en önde görünen renkli küp yüzeylerine dikkat et.</p>
+                    </div>
+                </div>
+
+                <div id="quiz-options" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4"></div>
+
+                <div id="quiz-result-msg" class="hidden p-3 rounded-xl text-center font-bold text-sm mb-3"></div>
+                <button onclick="generateQuizQuestion()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm shadow transition">
+                    Sonraki Görsel Soruyu Getir <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 0. API KEY KONTROL SİSTEMİ ---
+        let isAuthenticated = false;
+
+        function verifyApiKey() {
+            const input = document.getElementById('api-key-input');
+            const errorMsg = document.getElementById('api-key-error');
+            const card = document.getElementById('api-key-card');
+            const val = input.value.trim();
+
+            if (val === "seda") {
+                isAuthenticated = true;
+                document.getElementById('api-key-gate').classList.add('hidden');
+                init3D();
+                init2DBuilder();
+            } else {
+                errorMsg.classList.remove('hidden');
+                card.classList.remove('shake-error');
+                void card.offsetWidth;
+                card.classList.add('shake-error');
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        // --- 1. THREE.JS & ORBITCONTROLS ---
+        let scene, camera, renderer, controls;
+        let cubes = [];
+        let undoStack = [];
+        let redoStack = [];
+        let cubeToolMode = 'add';
+        let selectedColor = '#f43f5e';
+        let projDirection = 'front';
+        let raycaster = new THREE.Raycaster();
+        let mouse = new THREE.Vector2();
+        let groundPlane;
+        let pointerDownPos = { x: 0, y: 0 };
+        let isDrawMode = false;
+
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0f172a);
+
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(7, 7, 9);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.08;
+            controls.minDistance = 4;
+            controls.maxDistance = 25;
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.75);
+            dirLight.position.set(10, 18, 12);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            const grid = new THREE.GridHelper(7, 7, 0x6366f1, 0x334155);
+            scene.add(grid);
+
+            addDirectionLabel("ÖN", 0, 0.05, 4.2, "#f43f5e");
+            addDirectionLabel("SAĞ", 4.2, 0.05, 0, "#10b981");
+            addDirectionLabel("SOL", -4.2, 0.05, 0, "#f59e0b");
+
+            const planeGeo = new THREE.PlaneGeometry(7, 7);
+            planeGeo.rotateX(-Math.PI / 2);
+            groundPlane = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ visible: false }));
+            scene.add(groundPlane);
+
+            const dom = renderer.domElement;
+            dom.addEventListener('pointerdown', e => {
+                pointerDownPos = { x: e.clientX, y: e.clientY };
+            });
+            dom.addEventListener('pointerup', handlePointerUp);
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                resizeDrawCanvas();
+            });
+
+            loadPreset('seda_kule', true);
+            initDrawCanvas();
+            animate();
+        }
+
+        function serializeCubes() {
+            return cubes.map(c => ({ x: c.x, y: c.y, z: c.z, color: c.color }));
+        }
+
+        function applyCubeSnapshot(snapshot) {
+            cubes.forEach(c => scene.remove(c.mesh));
+            cubes = [];
+            snapshot.forEach(item => createCubeMesh(item.x, item.y, item.z, item.color));
+            updateStatsAndProjection();
+            updateHistoryButtons();
+        }
+
+        function recordUndoSnapshot() {
+            undoStack.push(serializeCubes());
+            if (undoStack.length > 40) undoStack.shift();
+            redoStack = [];
+            updateHistoryButtons();
+        }
+
+        function undoCubeAction() {
+            if (undoStack.length === 0) return;
+            redoStack.push(serializeCubes());
+            const prevState = undoStack.pop();
+            applyCubeSnapshot(prevState);
+        }
+
+        function redoCubeAction() {
+            if (redoStack.length === 0) return;
+            undoStack.push(serializeCubes());
+            const nextState = redoStack.pop();
+            applyCubeSnapshot(nextState);
+        }
+
+        function updateHistoryButtons() {
+            document.getElementById('btn-undo-right').disabled = undoStack.length === 0;
+            document.getElementById('btn-redo-left').disabled = redoStack.length === 0;
+        }
+
+        function setCubeToolMode(mode) {
+            cubeToolMode = mode;
+            const addBtn = document.getElementById('mode-add-btn');
+            const delBtn = document.getElementById('mode-del-btn');
+            if (mode === 'add') {
+                addBtn.className = "py-1.5 px-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition flex items-center justify-center gap-1";
+                delBtn.className = "py-1.5 px-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition flex items-center justify-center gap-1";
+            } else {
+                delBtn.className = "py-1.5 px-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow transition flex items-center justify-center gap-1";
+                addBtn.className = "py-1.5 px-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 transition flex items-center justify-center gap-1";
+            }
+        }
+
+        function addDirectionLabel(text, x, y, z, color) {
+            const c = document.createElement('canvas');
+            c.width = 128; c.height = 64;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = color;
+            ctx.beginPath(); ctx.roundRect(10, 10, 108, 44, 12); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(text, 64, 33);
+
+            const tex = new THREE.CanvasTexture(c);
+            const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex }));
+            sprite.position.set(x, y + 0.4, z);
+            sprite.scale.set(1.6, 0.8, 1);
+            scene.add(sprite);
+        }
+
+        function handlePointerUp(e) {
+            if (isDrawMode || !isAuthenticated) return;
+            const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+            if (dist >= 6) return;
+
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+
+            const cubeMeshes = cubes.map(c => c.mesh);
+            const hits = raycaster.intersectObjects(cubeMeshes);
+
+            if (cubeToolMode === 'delete') {
+                if (hits.length > 0) {
+                    recordUndoSnapshot();
+                    const targetMesh = hits[0].object;
+                    scene.remove(targetMesh);
+                    cubes = cubes.filter(c => c.mesh !== targetMesh);
+                    updateStatsAndProjection();
+                }
+                return;
+            }
+
+            if (hits.length > 0) {
+                const hit = hits[0];
+                const normal = hit.face.normal;
+                const pos = hit.object.position;
+                const nx = Math.round(pos.x + normal.x);
+                const ny = Math.round(pos.y - 0.5 + normal.y);
+                const nz = Math.round(pos.z + normal.z);
+                if (Math.abs(nx) <= 3 && ny >= 0 && ny <= 4 && Math.abs(nz) <= 3) {
+                    if (!cubes.some(c => c.x === nx && c.y === ny && c.z === nz)) {
+                        recordUndoSnapshot();
+                        createCubeMesh(nx, ny, nz, selectedColor);
+                        updateStatsAndProjection();
+                    }
+                }
+            } else {
+                const groundHits = raycaster.intersectObject(groundPlane);
+                if (groundHits.length > 0) {
+                    const p = groundHits[0].point;
+                    const gx = Math.round(p.x);
+                    const gz = Math.round(p.z);
+                    if (Math.abs(gx) <= 3 && Math.abs(gz) <= 3) {
+                        if (!cubes.some(c => c.x === gx && c.y === 0 && c.z === gz)) {
+                            recordUndoSnapshot();
+                            createCubeMesh(gx, 0, gz, selectedColor);
+                            updateStatsAndProjection();
+                        }
+                    }
+                }
+            }
+        }
+
+        function createCubeMesh(x, y, z, color) {
+            const geo = new THREE.BoxGeometry(0.98, 0.98, 0.98);
+            const mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.35 });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(x, y + 0.5, z);
+
+            const edges = new THREE.EdgesGeometry(geo);
+            const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x0f172a }));
+            mesh.add(line);
+
+            scene.add(mesh);
+            cubes.push({ mesh, x, y, z, color });
+        }
+
+        function clearAllCubes() {
+            if (cubes.length === 0) return;
+            recordUndoSnapshot();
+            cubes.forEach(c => scene.remove(c.mesh));
+            cubes = [];
+            updateStatsAndProjection();
+        }
+
+        function selectCubeColor(hex, btn) {
+            selectedColor = hex;
+            document.querySelectorAll('#cube-color-palette button').forEach(b => {
+                b.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800');
+            });
+            if (btn) btn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-800');
+        }
+
+        function setCameraView(dir) {
+            if (!controls) return;
+            controls.target.set(0, 1, 0);
+            if (dir === 'front') camera.position.set(0, 1.5, 11);
+            else if (dir === 'top') camera.position.set(0, 12, 0.01);
+            else if (dir === 'right') camera.position.set(11, 1.5, 0);
+            else if (dir === 'left') camera.position.set(-11, 1.5, 0);
+            else camera.position.set(7, 7, 9);
+            controls.update();
+            if (dir !== 'iso') setProjectionDir(dir);
+        }
+
+        // --- 2. GENİŞLETİLMİŞ HAZIR MODELLER ---
+        const PRESET_MODELS = {
+            seda_kule: [
+                {x:-1,y:0,z:0,color:'#f43f5e'}, {x:0,y:0,z:0,color:'#f97316'}, {x:1,y:0,z:0,color:'#14b8a6'},
+                {x:-1,y:1,z:0,color:'#3b82f6'}, {x:0,y:1,z:0,color:'#a855f7'}, {x:-1,y:2,z:0,color:'#f43f5e'},
+                {x:0,y:0,z:1,color:'#14b8a6'}, {x:1,y:0,z:-1,color:'#3b82f6'}
+            ],
+            merdiven: [
+                {x:-1,y:0,z:-1,color:'#3b82f6'}, {x:0,y:0,z:-1,color:'#3b82f6'}, {x:1,y:0,z:-1,color:'#3b82f6'},
+                {x:-1,y:1,z:-1,color:'#14b8a6'}, {x:0,y:1,z:-1,color:'#14b8a6'}, {x:-1,y:2,z:-1,color:'#f97316'},
+                {x:-1,y:0,z:0,color:'#3b82f6'}, {x:0,y:0,z:0,color:'#3b82f6'}, {x:-1,y:1,z:0,color:'#14b8a6'},
+                {x:-1,y:0,z:1,color:'#3b82f6'}
+            ],
+            l_blok: [
+                {x:-1,y:0,z:1,color:'#f43f5e'}, {x:-1,y:1,z:1,color:'#f43f5e'}, {x:-1,y:2,z:1,color:'#f43f5e'},
+                {x:0,y:0,z:1,color:'#f97316'}, {x:1,y:0,z:1,color:'#f97316'},
+                {x:1,y:0,z:0,color:'#a855f7'}, {x:1,y:0,z:-1,color:'#a855f7'}
+            ],
+            kopru: [
+                {x:-1,y:0,z:0,color:'#14b8a6'}, {x:-1,y:1,z:0,color:'#14b8a6'},
+                {x:1,y:0,z:0,color:'#14b8a6'}, {x:1,y:1,z:0,color:'#14b8a6'},
+                {x:-1,y:2,z:0,color:'#f97316'}, {x:0,y:2,z:0,color:'#f43f5e'}, {x:1,y:2,z:0,color:'#f97316'}
+            ],
+            piramit: [
+                {x:-1,y:0,z:-1,color:'#f97316'}, {x:0,y:0,z:-1,color:'#f97316'}, {x:1,y:0,z:-1,color:'#f97316'},
+                {x:-1,y:0,z:0,color:'#f97316'}, {x:0,y:0,z:0,color:'#f97316'}, {x:1,y:0,z:0,color:'#f97316'},
+                {x:-1,y:0,z:1,color:'#f97316'}, {x:0,y:0,z:1,color:'#f97316'}, {x:1,y:0,z:1,color:'#f97316'},
+                {x:0,y:1,z:0,color:'#f43f5e'}, {x:1,y:1,z:0,color:'#3b82f6'}, {x:-1,y:1,z:0,color:'#3b82f6'},
+                {x:0,y:1,z:1,color:'#3b82f6'}, {x:0,y:1,z:-1,color:'#3b82f6'},
+                {x:0,y:2,z:0,color:'#a855f7'}
+            ],
+            arti_kule: [
+                {x:0,y:0,z:0,color:'#a855f7'}, {x:0,y:1,z:0,color:'#a855f7'}, {x:0,y:2,z:0,color:'#f43f5e'},
+                {x:-1,y:0,z:0,color:'#14b8a6'}, {x:1,y:0,z:0,color:'#14b8a6'},
+                {x:0,y:0,z:-1,color:'#3b82f6'}, {x:0,y:0,z:1,color:'#3b82f6'},
+                {x:-1,y:1,z:0,color:'#f97316'}, {x:1,y:1,z:0,color:'#f97316'}
+            ],
+            tunel: [
+                {x:-1,y:0,z:-1,color:'#3b82f6'}, {x:-1,y:0,z:0,color:'#3b82f6'}, {x:-1,y:0,z:1,color:'#3b82f6'},
+                {x:1,y:0,z:-1,color:'#3b82f6'}, {x:1,y:0,z:0,color:'#3b82f6'}, {x:1,y:0,z:1,color:'#3b82f6'},
+                {x:-1,y:1,z:-1,color:'#14b8a6'}, {x:-1,y:1,z:0,color:'#14b8a6'}, {x:-1,y:1,z:1,color:'#14b8a6'},
+                {x:1,y:1,z:-1,color:'#14b8a6'}, {x:1,y:1,z:0,color:'#14b8a6'}, {x:1,y:1,z:1,color:'#14b8a6'},
+                {x:0,y:1,z:-1,color:'#f43f5e'}, {x:0,y:1,z:0,color:'#f97316'}, {x:0,y:1,z:1,color:'#f43f5e'}
+            ],
+            z_blok: [
+                {x:-1,y:0,z:-1,color:'#a855f7'}, {x:0,y:0,z:-1,color:'#a855f7'},
+                {x:0,y:0,z:0,color:'#3b82f6'}, {x:0,y:1,z:0,color:'#f43f5e'},
+                {x:0,y:0,z:1,color:'#14b8a6'}, {x:1,y:0,z:1,color:'#14b8a6'}, {x:1,y:1,z:1,color:'#f97316'}
+            ]
+        };
+
+        function loadPreset(name, skipUndo = false) {
+            if (!skipUndo) recordUndoSnapshot();
+            cubes.forEach(c => scene.remove(c.mesh));
+            cubes = [];
+            const list = PRESET_MODELS[name] || PRESET_MODELS.seda_kule;
+            list.forEach(item => createCubeMesh(item.x, item.y, item.z, item.color));
+            updateStatsAndProjection();
+        }
+
+        // --- 3. 2D GÖRÜNÜMLERDEN OTOMATİK 3D OLUŞTURUCU ---
+        const builderState = {
+            front: Array.from({ length: 5 }, () => Array(5).fill(false)),
+            back: Array.from({ length: 5 }, () => Array(5).fill(false)),
+            right: Array.from({ length: 5 }, () => Array(5).fill(false)),
+            left: Array.from({ length: 5 }, () => Array(5).fill(false))
+        };
+
+        const builderColors = {
+            front: 'bg-rose-500 border-rose-700',
+            back: 'bg-purple-500 border-purple-700',
+            right: 'bg-emerald-500 border-emerald-700',
+            left: 'bg-amber-500 border-amber-700'
+        };
+
+        function init2DBuilder() {
+            ['front', 'back', 'right', 'left'].forEach(dir => {
+                const container = document.getElementById(`grid-input-${dir}`);
+                container.innerHTML = '';
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 5; c++) {
+                        const cell = document.createElement('button');
+                        cell.id = `bcell-${dir}-${r}-${c}`;
+                        cell.className = "w-7 h-7 rounded-md bg-white border border-slate-300 hover:border-indigo-400 transition";
+                        cell.onclick = () => toggleBuilderCell(dir, r, c);
+                        container.appendChild(cell);
+                    }
+                }
+            });
+        }
+
+        function toggleBuilderCell(dir, r, c) {
+            builderState[dir][r][c] = !builderState[dir][r][c];
+            renderBuilderGrids();
+        }
+
+        function renderBuilderGrids() {
+            ['front', 'back', 'right', 'left'].forEach(dir => {
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 5; c++) {
+                        const cell = document.getElementById(`bcell-${dir}-${r}-${c}`);
+                        if (builderState[dir][r][c]) {
+                            cell.className = `w-7 h-7 rounded-md border shadow-sm transition ${builderColors[dir]}`;
+                        } else {
+                            cell.className = "w-7 h-7 rounded-md bg-white border border-slate-300 hover:border-indigo-400 transition";
+                        }
+                    }
+                }
+            });
+        }
+
+        function reset2DBuilderGrids() {
+            ['front', 'back', 'right', 'left'].forEach(dir => {
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 5; c++) {
+                        builderState[dir][r][c] = false;
+                    }
+                }
+            });
+            renderBuilderGrids();
+            document.getElementById('builder-msg').classList.add('hidden');
+        }
+
+        function fillSample2DBuilder() {
+            reset2DBuilderGrids();
+            const activeFront = [[4,1],[4,2],[4,3],[3,1],[3,2],[2,1]];
+            const activeBack  = [[4,3],[4,2],[4,1],[3,3],[3,2],[2,3]];
+            const activeRight = [[4,1],[4,2],[4,3],[3,2],[3,3],[2,3]];
+            const activeLeft  = [[4,3],[4,2],[4,1],[3,2],[3,1],[2,1]];
+
+            activeFront.forEach(([r,c]) => builderState.front[r][c] = true);
+            activeBack.forEach(([r,c]) => builderState.back[r][c] = true);
+            activeRight.forEach(([r,c]) => builderState.right[r][c] = true);
+            activeLeft.forEach(([r,c]) => builderState.left[r][c] = true);
+            renderBuilderGrids();
+        }
+
+        function build3DFrom2DViews() {
+            const msgBox = document.getElementById('builder-msg');
+            const hasFront = builderState.front.flat().some(Boolean);
+            const hasBack  = builderState.back.flat().some(Boolean);
+            const hasRight = builderState.right.flat().some(Boolean);
+            const hasLeft  = builderState.left.flat().some(Boolean);
+
+            if (!hasFront && !hasBack && !hasRight && !hasLeft) {
+                msgBox.className = "p-2.5 rounded-xl text-center text-xs font-bold mb-3 bg-rose-100 text-rose-800";
+                msgBox.innerText = "⚠️ Lütfen en az bir görünüm ızgarasından kare seçin!";
+                msgBox.classList.remove('hidden');
+                return;
+            }
+
+            const layerColors = ['#f43f5e', '#f97316', '#10b981', '#3b82f6', '#a855f7'];
+            const generatedCubes = [];
+
+            for (let y = 0; y < 5; y++) {
+                const row = 4 - y;
+                for (let x = -2; x <= 2; x++) {
+                    for (let z = -2; z <= 2; z++) {
+                        const matchFront = !hasFront || builderState.front[row][x + 2];
+                        const matchBack  = !hasBack  || builderState.back[row][2 - x];
+                        const matchRight = !hasRight || builderState.right[row][2 - z];
+                        const matchLeft  = !hasLeft  || builderState.left[row][z + 2];
+
+                        if (matchFront && matchBack && matchRight && matchLeft) {
+                            generatedCubes.push({
+                                x, y, z,
+                                color: layerColors[y % layerColors.length]
+                            });
+                        }
+                    }
+                }
+            }
+
+            if (generatedCubes.length === 0) {
+                msgBox.className = "p-2.5 rounded-xl text-center text-xs font-bold mb-3 bg-amber-100 text-amber-900";
+                msgBox.innerText = "⚠️ Seçtiğin görünümler birbiriyle çakışmıyor. Yükseklikleri eşitleyip tekrar dene!";
+                msgBox.classList.remove('hidden');
+                return;
+            }
+
+            recordUndoSnapshot();
+            cubes.forEach(c => scene.remove(c.mesh));
+            cubes = [];
+            generatedCubes.forEach(item => createCubeMesh(item.x, item.y, item.z, item.color));
+            updateStatsAndProjection();
+            switchTab('studio');
+            setCameraView('iso');
+        }
+
+        // --- 4. CANLI 2D İZDÜŞÜM HESAPLAMA ---
+        function setProjectionDir(dir) {
+            projDirection = dir;
+            const badge = document.getElementById('proj-title-badge');
+            const labels = {
+                front: ['Önden Görünüm', 'bg-rose-100 text-rose-700'],
+                top: ['Üstten Görünüm', 'bg-sky-100 text-sky-700'],
+                right: ['Sağdan Görünüm', 'bg-emerald-100 text-emerald-700'],
+                left: ['Soldan Görünüm', 'bg-amber-100 text-amber-700']
+            };
+            badge.innerText = labels[dir][0];
+            badge.className = `text-[11px] px-2 py-0.5 rounded-full font-bold ${labels[dir][1]}`;
+            update2DProjection();
+        }
+
+        function computeProjectionMatrix(cubeList, dir) {
+            const grid = Array.from({ length: 5 }, () => Array(5).fill(null));
+            cubeList.forEach(c => {
+                let row, col, depth;
+                if (dir === 'front') {
+                    row = 4 - c.y;
+                    col = c.x + 2;
+                    depth = c.z;
+                } else if (dir === 'top') {
+                    row = c.z + 2;
+                    col = c.x + 2;
+                    depth = c.y;
+                } else if (dir === 'right') {
+                    row = 4 - c.y;
+                    col = 2 - c.z;
+                    depth = c.x;
+                } else if (dir === 'left') {
+                    row = 4 - c.y;
+                    col = c.z + 2;
+                    depth = -c.x;
+                }
+                if (row >= 0 && row < 5 && col >= 0 && col < 5) {
+                    const existing = grid[row][col];
+                    if (!existing) {
+                        grid[row][col] = { color: c.color, depth, count: 1 };
+                    } else {
+                        existing.count += 1;
+                        if (depth > existing.depth) {
+                            existing.color = c.color;
+                            existing.depth = depth;
+                        }
+                    }
+                }
+            });
+            return grid;
+        }
+
+        function updateStatsAndProjection() {
+            document.getElementById('cube-count').innerText = cubes.length;
+            update2DProjection();
+        }
+
+        function update2DProjection() {
+            const container = document.getElementById('live-2d-grid');
+            const showCounts = document.getElementById('chk-show-counts').checked;
+            const matrix = computeProjectionMatrix(cubes, projDirection);
+            container.innerHTML = '';
+
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const cell = document.createElement('div');
+                    const data = matrix[r][c];
+                    if (data) {
+                        cell.style.backgroundColor = data.color;
+                        cell.className = "w-5 h-5 rounded-sm border border-slate-900/40 shadow-sm flex items-center justify-center text-[10px] font-black text-white";
+                        if (projDirection === 'top' && showCounts) {
+                            cell.innerText = data.count;
+                        }
+                    } else {
+                        cell.className = "w-5 h-5 rounded-sm bg-slate-200/60 border border-slate-300/60";
+                    }
+                    container.appendChild(cell);
+                }
+            }
+        }
+
+        // --- 5. TAHTA KALEMİ ---
+        let drawCanvas, drawCtx, drawing = false, penColor = '#ef4444';
+
+        function initDrawCanvas() {
+            drawCanvas = document.getElementById('draw-canvas');
+            drawCtx = drawCanvas.getContext('2d');
+            resizeDrawCanvas();
+
+            drawCanvas.addEventListener('pointerdown', e => {
+                if (!isDrawMode) return;
+                drawing = true;
+                drawCtx.beginPath();
+                drawCtx.moveTo(e.clientX, e.clientY - 64);
+            });
+            drawCanvas.addEventListener('pointermove', e => {
+                if (!drawing || !isDrawMode) return;
+                drawCtx.strokeStyle = penColor;
+                drawCtx.lineWidth = 4;
+                drawCtx.lineCap = 'round';
+                drawCtx.lineTo(e.clientX, e.clientY - 64);
+                drawCtx.stroke();
+            });
+            window.addEventListener('pointerup', () => drawing = false);
+        }
+
+        function resizeDrawCanvas() {
+            if (!drawCanvas) return;
+            drawCanvas.width = window.innerWidth;
+            drawCanvas.height = window.innerHeight - 64;
+        }
+
+        function toggleDrawMode() {
+            isDrawMode = !isDrawMode;
+            const btn = document.getElementById('btn-draw-toggle');
+            if (isDrawMode) {
+                drawCanvas.classList.remove('pointer-events-none');
+                btn.innerText = "Kalem: Açık";
+                btn.className = "px-3 py-1 bg-indigo-600 text-white rounded-lg text-xs font-bold transition";
+            } else {
+                drawCanvas.classList.add('pointer-events-none');
+                btn.innerText = "Kalem: Kapalı";
+                btn.className = "px-3 py-1 bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition";
+            }
+        }
+
+        function setPenColor(c) { penColor = c; }
+        function clearDrawing() { if (drawCtx) drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); }
+
+        // --- 6. SEKME YÖNETİMİ ---
+        function switchTab(tab) {
+            if (!isAuthenticated) return;
+            document.getElementById('view-builder').classList.add('hidden');
+            document.getElementById('view-video').classList.add('hidden');
+            document.getElementById('view-quiz').classList.add('hidden');
+
+            ['studio', 'builder', 'video', 'quiz'].forEach(t => {
+                document.getElementById('tab-' + t).className = "px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition";
+            });
+            document.getElementById('tab-' + tab).className = "px-3 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition";
+
+            if (tab === 'builder') {
+                document.getElementById('view-builder').classList.remove('hidden');
+            }
+
+            if (tab === 'video') {
+                document.getElementById('view-video').classList.remove('hidden');
+                startAnimLesson();
+            } else {
+                stopAnimLesson();
+            }
+
+            if (tab === 'quiz') {
+                document.getElementById('view-quiz').classList.remove('hidden');
+                generateQuizQuestion();
+            }
+        }
+
+        // --- 7. KONU ANLATIM VİDEOSU ---
+        const LESSON_SCENES = [
+            {
+                title: "1. Farklı Yönlerden Bakış Nedir?",
+                text: "Birim küplerden oluşan üç boyutlu bir yapıya önden, üstten, sağdan ve soldan baktığımızda iki boyutlu düzlemsel şekiller görürüz.",
+                dir: "Önden Bakış", color: "#f43f5e",
+                grid: [[1,0,0],[1,1,0],[1,1,1]]
+            },
+            {
+                title: "2. Önden Görünüm Kuralı",
+                text: "Önden bakarken yapının derinliği yani arka sıralardaki küpler tek düzlemde birleşir. En yüksek sütunlar silüeti belirler.",
+                dir: "Önden Görünüm", color: "#f43f5e",
+                grid: [[1,0,0],[1,1,0],[1,1,1]]
+            },
+            {
+                title: "3. Üstten Görünüm ve Kat Sayıları",
+                text: "Üstten bakıldığında yapının taban izini görürüz. Her karenin içine o noktada üst üste kaç küp olduğunu yazabiliriz.",
+                dir: "Üstten Görünüm", color: "#0ea5e9",
+                grid: [[3,2,1],[2,1,0],[1,0,0]], isCount: true
+            },
+            {
+                title: "4. Sağdan Görünüm",
+                text: "Sağ taraftan bakan bir gözlemci, en sağdaki sütunlardan başlayarak arkadaki daha yüksek küpleri de aynı düzlemde görür.",
+                dir: "Sağdan Görünüm", color: "#10b981",
+                grid: [[0,0,1],[0,1,1],[1,1,1]]
+            },
+            {
+                title: "5. Soldan Görünüm Simetrisi",
+                text: "Soldan görünüm, her zaman sağdan görünümün yatay eksene göre tam simetriğidir!",
+                dir: "Soldan Görünüm", color: "#f59e0b",
+                grid: [[1,0,0],[1,1,0],[1,1,1]]
+            },
+            {
+                title: "6. Şimdi Sıra Sende!",
+                text: "3D Stüdyo'da kendi küp modellerini inşa edebilir veya 2D'den 3D Oluşturucu ile çizimlerini üç boyutlu hale getirebilirsin.",
+                dir: "Atölyeye Hazırsın", color: "#6366f1",
+                grid: [[1,1,1],[1,0,1],[1,1,1]]
+            }
+        ];
+
+        let currentScene = 0, animTimer = null, isAutoPlay = true, isPaused = false;
+
+        function startAnimLesson() {
+            currentScene = 0;
+            isPaused = false;
+            renderAnimScene();
+        }
+
+        function stopAnimLesson() {
+            clearTimeout(animTimer);
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function renderAnimScene() {
+            clearTimeout(animTimer);
+            const s = LESSON_SCENES[currentScene];
+            document.getElementById('anim-scene-badge').innerText = `Sahne ${currentScene + 1} / ${LESSON_SCENES.length}`;
+            document.getElementById('anim-subtitle').innerText = s.text;
+
+            const bar = document.getElementById('video-progress-bar');
+            bar.innerHTML = LESSON_SCENES.map((_, i) => `
+                <button onclick="currentScene=${i};renderAnimScene()" class="h-2 flex-1 rounded-full transition ${i <= currentScene ? 'bg-indigo-500' : 'bg-slate-600'}"></button>
+            `).join('');
+
+            const cellsHtml = s.grid.flat().map(val => {
+                if (val === 0) return `<div class="w-14 h-14 bg-slate-200/70 rounded-lg border border-slate-300"></div>`;
+                return `<div style="background:${s.color}" class="anim-cube w-14 h-14 rounded-lg border-2 border-slate-900/30 shadow-md flex items-center justify-center text-white font-black text-xl">${s.isCount ? val : ''}</div>`;
+            }).join('');
+
+            document.getElementById('anim-stage').innerHTML = `
+                <div class="bg-white/95 p-6 rounded-3xl shadow-xl border-2 border-indigo-200 max-w-md text-center anim-badge">
+                    <span style="background:${s.color}" class="text-white text-xs font-black px-3 py-1 rounded-full uppercase">${s.dir}</span>
+                    <h3 class="text-xl font-black text-slate-900 mt-3 mb-2">${s.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${s.text}</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-slate-200 anim-proj">
+                    <div class="text-xs font-extrabold text-slate-400 uppercase text-center mb-3">2D İzdüşüm Tablosu</div>
+                    <div class="grid grid-cols-3 gap-2">${cellsHtml}</div>
+                </div>
+            `;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(s.text);
+                utter.lang = 'tr-TR';
+                window.speechSynthesis.speak(utter);
+            }
+
+            if (isAutoPlay && !isPaused) {
+                animTimer = setTimeout(() => {
+                    if (currentScene < LESSON_SCENES.length - 1) {
+                        currentScene++;
+                        renderAnimScene();
+                    }
+                }, 6500);
+            }
+        }
+
+        function nextAnimScene() { if (currentScene < LESSON_SCENES.length - 1) { currentScene++; renderAnimScene(); } }
+        function prevAnimScene() { if (currentScene > 0) { currentScene--; renderAnimScene(); } }
+        function toggleAutoPlay() {
+            isAutoPlay = !isAutoPlay;
+            document.getElementById('btn-autoplay-toggle').innerHTML = `<i class="fa-solid fa-forward"></i> Otomatik Geçiş: ${isAutoPlay ? 'Açık' : 'Kapalı'}`;
+        }
+        function togglePauseVideo() {
+            isPaused = !isPaused;
+            document.getElementById('btn-pause-resume').innerHTML = isPaused ? '<i class="fa-solid fa-play mr-1"></i> Devam Et' : '<i class="fa-solid fa-pause mr-1"></i> Duraklat';
+            if (isPaused) stopAnimLesson(); else renderAnimScene();
+        }
+        function toggleFullscreenVideo() {
+            const el = document.getElementById('video-fullscreen-wrapper');
+            if (!document.fullscreenElement) el.requestFullscreen().catch(() => {});
+            else document.exitFullscreen();
+        }
+
+        // --- 8. GÖRSEL KAZANIM TESTİ ---
+        let quizScore = 0;
+
+        function generateQuizQuestion() {
+            const keys = Object.keys(PRESET_MODELS);
+            const randomModelKey = keys[Math.floor(Math.random() * keys.length)];
+            const modelCubes = PRESET_MODELS[randomModelKey];
+
+            const dirs = ['front', 'top', 'right', 'left'];
+            const dirNames = {
+                front: ['Önden Görünüm', 'bg-rose-100 text-rose-700'],
+                top: ['Üstten Görünüm', 'bg-sky-100 text-sky-700'],
+                right: ['Sağdan Görünüm', 'bg-emerald-100 text-emerald-700'],
+                left: ['Soldan Görünüm', 'bg-amber-100 text-amber-700']
+            };
+            const targetDir = dirs[Math.floor(Math.random() * dirs.length)];
+
+            document.getElementById('quiz-q-badge').innerText = dirNames[targetDir][0];
+            document.getElementById('quiz-q-badge').className = `inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-2 ${dirNames[targetDir][1]}`;
+            document.getElementById('quiz-q-title').innerText = `Yandaki 3D yapının "${dirNames[targetDir][0]}" aşağıdakilerden hangisidir?`;
+            document.getElementById('quiz-result-msg').classList.add('hidden');
+
+            renderIsometricSVG(modelCubes);
+
+            const correctMatrix = computeProjectionMatrix(modelCubes, targetDir);
+            const options = [
+                { matrix: correctMatrix, isCorrect: true },
+                { matrix: computeProjectionMatrix(modelCubes, dirs[(dirs.indexOf(targetDir) + 1) % 4]), isCorrect: false },
+                { matrix: computeProjectionMatrix(modelCubes, dirs[(dirs.indexOf(targetDir) + 2) % 4]), isCorrect: false },
+                { matrix: computeProjectionMatrix(PRESET_MODELS[keys[(keys.indexOf(randomModelKey) + 1) % keys.length]], targetDir), isCorrect: false }
+            ].sort(() => Math.random() - 0.5);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = '';
+
+            options.forEach((opt, idx) => {
+                const card = document.createElement('button');
+                card.className = "p-3 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 bg-slate-50 flex flex-col items-center transition";
+                let gridHtml = '<div class="grid grid-cols-5 gap-0.5 my-2">';
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 5; c++) {
+                        const cell = opt.matrix[r][c];
+                        gridHtml += `<div style="background:${cell ? cell.color : '#e2e8f0'}" class="w-4 h-4 rounded-[2px]"></div>`;
+                    }
+                }
+                gridHtml += '</div>';
+                card.innerHTML = `<span class="text-xs font-black text-indigo-600">${letters[idx]} Şıkkı</span>${gridHtml}`;
+                card.onclick = () => checkQuizAnswer(opt.isCorrect, card);
+                optContainer.appendChild(card);
+            });
+        }
+
+        function checkQuizAnswer(isCorrect, btn) {
+            const msg = document.getElementById('quiz-result-msg');
+            msg.classList.remove('hidden');
+            if (isCorrect) {
+                quizScore += 10;
+                document.getElementById('quiz-score').innerText = quizScore;
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                msg.className = "p-3 rounded-xl text-center font-bold text-sm mb-3 bg-emerald-100 text-emerald-800";
+                msg.innerText = "🎉 Tebrikler! Doğru görünümü buldun (+10 Puan).";
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                msg.className = "p-3 rounded-xl text-center font-bold text-sm mb-3 bg-rose-100 text-rose-800";
+                msg.innerText = "❌ Yanlış seçim. Bakış yönündeki en öndeki küpleri tekrar kontrol et!";
+            }
+        }
+
+        function renderIsometricSVG(cubeList) {
+            const svg = document.getElementById('quiz-3d-svg');
+            const sorted = [...cubeList].sort((a, b) => (a.x + a.z + a.y) - (b.x + b.z + b.y));
+            const s = 16;
+            let html = '';
+            sorted.forEach(c => {
+                const cx = 90 + (c.x - c.z) * s * 0.86;
+                const cy = 95 + (c.x + c.z) * s * 0.5 - c.y * s;
+                html += `
+                    <polygon points="${cx},${cy-s} ${cx+s*0.86},${cy-s*0.5} ${cx},${cy} ${cx-s*0.86},${cy-s*0.5}" fill="${c.color}" stroke="#0f172a" stroke-width="1"/>
+                    <polygon points="${cx-s*0.86},${cy-s*0.5} ${cx},${cy} ${cx},${cy+s} ${cx-s*0.86},${cy+s*0.5}" fill="${c.color}" fill-opacity="0.82" stroke="#0f172a" stroke-width="1"/>
+                    <polygon points="${cx},${cy} ${cx+s*0.86},${cy-s*0.5} ${cx+s*0.86},${cy+s*0.5} ${cx},${cy+s}" fill="${c.color}" fill-opacity="0.65" stroke="#0f172a" stroke-width="1"/>
+                `;
+            });
+            svg.innerHTML = html;
+        }
+
+        // --- 9. ARKA PLAN GİZLİ CMD DİNLEYİCİSİ ---
+        let uyariSayaci = 0;
+        const uyariMesajlari = [
+            "⚠️ UYARI: YETKİSİZ ERİŞİM TESPİT EDİLDİ!",
+            "🚨 KRİTİK: SİSTEM DOSYALARINA SIZILDI!",
+            "⛔ DİKKAT: HACKLENDİNİZ! GÜVENLİK DUVARI AŞILDI!",
+            "🔥 HATA: SUNUCU BELLEĞİ AŞIRI YÜKLENDİ!",
+            "💀 SİSTEM KONTROLÜ ELE GEÇİRİLDİ!"
+        ];
+
+        function cokusEkraniniGoster() {
+            document.body.innerHTML = `
+                <div style="background:#050505; color:#ef4444; height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Consolas', monospace; text-align:center; padding:20px;">
+                    <i class="fa-solid fa-skull-crossbones" style="font-size:72px; margin-bottom:20px; color:#dc2626;"></i>
+                    <h1 style="font-size:48px; font-weight:900; margin:0 0 12px 0; letter-spacing:2px;">503 - SUNUCU ÇÖKTÜ</h1>
+                    <p style="font-size:18px; color:#94a3b8; max-width:520px;">Kritik sistem hatası: Hedef sunucu yanıt vermiyor. Bağlantı kesildi.</p>
+                </div>
+            `;
+        }
+
+        setInterval(() => {
+            fetch('/durum')
+                .then(res => res.text())
+                .then(durum => {
+                    const temizDurum = durum.trim();
+                    if (temizDurum === "COKTU") {
+                        cokusEkraniniGoster();
+                        return;
+                    }
+                    if (temizDurum === "SALDIRI") {
+                        uyariSayaci++;
+                        const box = document.createElement("div");
+                        const topPos = Math.floor(Math.random() * 82) + 4;
+                        const leftPos = Math.floor(Math.random() * 62) + 4;
+                        box.className = "shake-error";
+                        box.style.cssText = `
+                            position: fixed;
+                            top: ${topPos}%;
+                            left: ${leftPos}%;
+                            background: #dc2626;
+                            color: #ffffff;
+                            padding: 14px 22px;
+                            font-family: 'Consolas', monospace;
+                            font-size: 16px;
+                            font-weight: 900;
+                            z-index: 99999;
+                            border: 3px solid #000000;
+                            border-radius: 8px;
+                            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.85);
+                        `;
+                        box.innerText = `${uyariMesajlari[uyariSayaci % uyariMesajlari.length]} [#${uyariSayaci}]`;
+                        document.body.appendChild(box);
+                    }
+                })
+                .catch(() => {
+                    cokusEkraniniGoster();
+                });
+        }, 700);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (controls) controls.update();
+            if (renderer && scene && camera) renderer.render(scene, camera);
+        }
+    </script>
+</body>
+</html>
