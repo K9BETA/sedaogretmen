@@ -2,15 +2,15 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>seda öğretmen. — 7. Sınıf Matematik: Cisimlerin Farklı Yönlerden Görünümleri</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
-        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); }
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; touch-action: none; }
+        .glass { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); }
         .notebook-grid {
             background-color: #f8fafc;
             background-image: 
@@ -18,6 +18,10 @@
                 linear-gradient(to bottom, rgba(79, 70, 229, 0.12) 1px, transparent 1px);
             background-size: 24px 24px;
         }
+        /* Mobilde yatay kaydırma çubuğunu gizle */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
         @keyframes flyIn {
             0% { transform: translateY(-35px) scale(0.65); opacity: 0; }
             100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -46,14 +50,14 @@
 
     <!-- API KEY GİRİŞ EKRANI -->
     <div id="api-key-gate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
-        <div id="api-key-card" class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl text-center">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-center font-black text-3xl shadow-lg shadow-indigo-500/30">
+        <div id="api-key-card" class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-center font-black text-2xl sm:text-3xl shadow-lg shadow-indigo-500/30">
                 s
             </div>
-            <h2 class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-fuchsia-400 mb-1">
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-fuchsia-400 mb-1">
                 seda öğretmen.
             </h2>
-            <p class="text-xs text-slate-400 mb-6">360° 3D Matematik Atölyesi Erişim Kontrolü</p>
+            <p class="text-xs text-slate-400 mb-5 sm:mb-6">360° 3D Matematik Atölyesi Erişim Kontrolü</p>
 
             <div class="text-left mb-4">
                 <label for="api-key-input" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
@@ -73,34 +77,34 @@
         </div>
     </div>
 
-    <!-- SEDA ÖĞRETMEN ÜST MENÜ -->
-    <header class="h-16 bg-slate-950 border-b border-slate-800 px-4 flex items-center justify-between z-20 shrink-0">
-        <div class="flex items-center space-x-3">
-            <div class="bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white w-10 h-10 rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center font-black text-xl">
+    <!-- SEDA ÖĞRETMEN ÜST MENÜ (MOBİL UYUMLU) -->
+    <header class="h-14 md:h-16 bg-slate-950 border-b border-slate-800 px-3 md:px-4 flex items-center justify-between gap-2 z-20 shrink-0">
+        <div class="flex items-center space-x-2 md:space-x-3 shrink-0">
+            <div class="bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white w-8 h-8 md:w-10 md:h-10 rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center font-black text-base md:text-xl">
                 s
             </div>
             <div>
-                <h1 class="font-bold text-base md:text-lg text-white flex items-center gap-2">
-                    <span class="tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-fuchsia-400 font-black text-xl">seda öğretmen.</span>
-                    <span class="text-slate-600 hidden md:inline">|</span>
-                    <span class="hidden md:inline">7. Sınıf Matematik</span>
+                <h1 class="font-bold text-sm md:text-lg text-white flex items-center gap-2">
+                    <span class="tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-fuchsia-400 font-black text-base md:text-xl">seda öğretmen.</span>
+                    <span class="text-slate-600 hidden lg:inline">|</span>
+                    <span class="hidden lg:inline">7. Sınıf Matematik</span>
                 </h1>
-                <p class="text-xs text-slate-400 hidden sm:block">360° 3D Atölye • 2D→3D Dönüştürücü • Görsel Test</p>
+                <p class="text-xs text-slate-400 hidden xl:block">360° 3D Atölye • 2D→3D Dönüştürücü • Görsel Test</p>
             </div>
         </div>
 
-        <div class="flex items-center space-x-1.5 md:space-x-2">
-            <button onclick="switchTab('studio')" id="tab-studio" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition">
-                <i class="fa-solid fa-cube"></i> 3D Stüdyo
+        <div class="flex items-center space-x-1.5 md:space-x-2 overflow-x-auto no-scrollbar py-1">
+            <button onclick="switchTab('studio')" id="tab-studio" class="px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition whitespace-nowrap shrink-0">
+                <i class="fa-solid fa-cube"></i> <span>3D Stüdyo</span>
             </button>
-            <button onclick="switchTab('builder')" id="tab-builder" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> 2D → 3D Oluştur
+            <button onclick="switchTab('builder')" id="tab-builder" class="px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition whitespace-nowrap shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> <span>2D → 3D</span>
             </button>
-            <button onclick="switchTab('video')" id="tab-video" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-circle-play text-rose-400"></i> Konu Anlatımı
+            <button onclick="switchTab('video')" id="tab-video" class="px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition whitespace-nowrap shrink-0">
+                <i class="fa-solid fa-circle-play text-rose-400"></i> <span>Anlatım</span>
             </button>
-            <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-shapes text-amber-400"></i> Görsel Test
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition whitespace-nowrap shrink-0">
+                <i class="fa-solid fa-shapes text-amber-400"></i> <span>Test</span>
             </button>
         </div>
     </header>
@@ -112,14 +116,27 @@
         <!-- EKRAN ÜSTÜ ÇİZİM CANVAS -->
         <canvas id="draw-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
 
-        <!-- SOL KONTROL PANELİ -->
-        <div class="absolute top-4 left-4 z-20 flex flex-col space-y-3 w-64">
+        <!-- MOBİL ALT PANEL AÇMA/KAPAMA ÇUBUĞU (SADECE TELEFONDA GÖRÜNÜR) -->
+        <div class="md:hidden fixed bottom-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+            <button onclick="toggleMobileDrawer('left')" id="mob-btn-left" class="pointer-events-auto flex-1 py-2.5 px-3 rounded-2xl bg-slate-900/95 border border-slate-700 text-white text-xs font-bold shadow-xl flex items-center justify-center gap-1.5 backdrop-blur-md">
+                <i class="fa-solid fa-compass text-indigo-400"></i> <span>Yön & Kalem</span>
+            </button>
+            <button onclick="toggleMobileDrawer('right')" id="mob-btn-right" class="pointer-events-auto flex-1 py-2.5 px-3 rounded-2xl bg-indigo-600/95 border border-indigo-400/50 text-white text-xs font-bold shadow-xl flex items-center justify-center gap-1.5 backdrop-blur-md">
+                <i class="fa-solid fa-cubes text-emerald-300"></i> <span>Küpler & 2D</span>
+            </button>
+        </div>
+
+        <!-- SOL KONTROL PANELİ (MOBİLDE ÇEKMECE, MASAÜSTÜNDE SABİT) -->
+        <div id="left-drawer" class="hidden md:flex flex-col space-y-2.5 md:space-y-3 fixed md:absolute bottom-16 md:bottom-auto top-auto md:top-4 left-3 right-3 md:right-auto md:left-4 md:w-64 max-h-[62vh] md:max-h-[calc(100vh-5.5rem)] overflow-y-auto z-20 pr-0.5">
             
             <!-- Bakış Yönleri -->
             <div class="glass p-3.5 rounded-2xl shadow-xl text-slate-800 border border-white/40">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-bold uppercase text-slate-500"><i class="fa-solid fa-compass text-indigo-600 mr-1"></i> Bakış Yönleri</span>
-                    <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">360° Serbest</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">360° Serbest</span>
+                        <button onclick="toggleMobileDrawer('left')" class="md:hidden w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">✕</button>
+                    </div>
                 </div>
                 <p class="text-[11px] text-slate-500 mb-2">Ekrana basılı tutup sürükleyerek modeli 360° çevirebilirsin.</p>
                 <div class="grid grid-cols-2 gap-1.5">
@@ -153,8 +170,8 @@
             </div>
         </div>
 
-        <!-- SAĞ PANEL -->
-        <div class="absolute top-4 right-4 z-20 flex flex-col space-y-2.5 w-72 max-h-[calc(100vh-5.5rem)] overflow-y-auto pr-0.5">
+        <!-- SAĞ PANEL (MOBİLDE ÇEKMECE, MASAÜSTÜNDE SABİT) -->
+        <div id="right-drawer" class="hidden md:flex flex-col space-y-2.5 fixed md:absolute bottom-16 md:bottom-auto top-auto md:top-4 left-3 right-3 md:left-auto md:right-4 md:w-72 max-h-[62vh] md:max-h-[calc(100vh-5.5rem)] overflow-y-auto z-20 pr-0.5">
 
             <!-- Küpler & 12 Renk Paleti -->
             <div class="glass p-3 rounded-2xl shadow-xl text-slate-800 border border-white/40">
@@ -169,6 +186,7 @@
                         <button id="btn-redo-left" onclick="redoCubeAction()" title="Geri Alınan Küpü Geri Getir" class="px-2 py-1 bg-indigo-100 hover:bg-indigo-200 disabled:opacity-40 text-indigo-900 rounded-lg text-xs font-extrabold border border-indigo-300 transition flex items-center gap-1">
                             <i class="fa-solid fa-arrow-left"></i> <span>İleri</span>
                         </button>
+                        <button onclick="toggleMobileDrawer('right')" class="md:hidden w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold ml-1">✕</button>
                     </div>
                 </div>
 
@@ -184,18 +202,18 @@
                 <div class="mb-2.5">
                     <span class="text-xs font-semibold text-slate-600 block mb-1.5">Küp Rengi Seç (12 Renk):</span>
                     <div class="grid grid-cols-6 gap-1.5" id="cube-color-palette">
-                        <button onclick="selectCubeColor('#f43f5e', this)" title="Gül Kırmızısı" class="w-6 h-6 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-slate-800 transition"></button>
-                        <button onclick="selectCubeColor('#ef4444', this)" title="Kırmızı" class="w-6 h-6 rounded-full bg-red-600 transition"></button>
-                        <button onclick="selectCubeColor('#f97316', this)" title="Turuncu" class="w-6 h-6 rounded-full bg-orange-500 transition"></button>
-                        <button onclick="selectCubeColor('#eab308', this)" title="Sarı" class="w-6 h-6 rounded-full bg-yellow-500 transition"></button>
-                        <button onclick="selectCubeColor('#84cc16', this)" title="Fıstık Yeşili" class="w-6 h-6 rounded-full bg-lime-500 transition"></button>
-                        <button onclick="selectCubeColor('#10b981', this)" title="Zümrüt Yeşili" class="w-6 h-6 rounded-full bg-emerald-500 transition"></button>
-                        <button onclick="selectCubeColor('#14b8a6', this)" title="Turkuaz" class="w-6 h-6 rounded-full bg-teal-500 transition"></button>
-                        <button onclick="selectCubeColor('#06b6d4', this)" title="Camgöbeği" class="w-6 h-6 rounded-full bg-cyan-500 transition"></button>
-                        <button onclick="selectCubeColor('#3b82f6', this)" title="Mavi" class="w-6 h-6 rounded-full bg-blue-500 transition"></button>
-                        <button onclick="selectCubeColor('#6366f1', this)" title="İndigo" class="w-6 h-6 rounded-full bg-indigo-500 transition"></button>
-                        <button onclick="selectCubeColor('#a855f7', this)" title="Mor" class="w-6 h-6 rounded-full bg-purple-500 transition"></button>
-                        <button onclick="selectCubeColor('#ec4899', this)" title="Pembe" class="w-6 h-6 rounded-full bg-pink-500 transition"></button>
+                        <button onclick="selectCubeColor('#f43f5e', this)" title="Gül Kırmızısı" class="w-6 h-6 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-slate-800 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#ef4444', this)" title="Kırmızı" class="w-6 h-6 rounded-full bg-red-600 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#f97316', this)" title="Turuncu" class="w-6 h-6 rounded-full bg-orange-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#eab308', this)" title="Sarı" class="w-6 h-6 rounded-full bg-yellow-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#84cc16', this)" title="Fıstık Yeşili" class="w-6 h-6 rounded-full bg-lime-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#10b981', this)" title="Zümrüt Yeşili" class="w-6 h-6 rounded-full bg-emerald-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#14b8a6', this)" title="Turkuaz" class="w-6 h-6 rounded-full bg-teal-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#06b6d4', this)" title="Camgöbeği" class="w-6 h-6 rounded-full bg-cyan-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#3b82f6', this)" title="Mavi" class="w-6 h-6 rounded-full bg-blue-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#6366f1', this)" title="İndigo" class="w-6 h-6 rounded-full bg-indigo-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#a855f7', this)" title="Mor" class="w-6 h-6 rounded-full bg-purple-500 transition mx-auto"></button>
+                        <button onclick="selectCubeColor('#ec4899', this)" title="Pembe" class="w-6 h-6 rounded-full bg-pink-500 transition mx-auto"></button>
                     </div>
                 </div>
 
@@ -265,111 +283,110 @@
         </div>
 
         <!-- 2D GÖRÜNÜMLERDEN 3D MODEL OLUŞTURUCU MODÜLÜ -->
-        <div id="view-builder" class="absolute inset-0 bg-slate-950/95 z-30 hidden flex items-center justify-center p-4 overflow-y-auto">
-            <div class="max-w-4xl w-full bg-white text-slate-800 rounded-3xl p-6 md:p-7 shadow-2xl my-auto">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-                    <div class="flex items-center gap-2.5">
-                        <span class="font-black text-indigo-600 text-lg">seda öğretmen.</span>
-                        <span class="text-slate-300">|</span>
+        <div id="view-builder" class="absolute inset-0 bg-slate-950/95 z-40 hidden flex items-start md:items-center justify-center p-3 md:p-4 overflow-y-auto">
+            <div class="max-w-4xl w-full bg-white text-slate-800 rounded-3xl p-4 sm:p-6 md:p-7 shadow-2xl my-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4 gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-indigo-600 text-base md:text-lg">seda öğretmen.</span>
+                        <span class="text-slate-300 hidden sm:inline">|</span>
                         <div>
-                            <h2 class="font-bold text-base md:text-lg text-slate-900">2D Görünümlerden Otomatik 3D Model Oluşturucu</h2>
-                            <p class="text-xs text-slate-500">Önden, arkadan, sağdan ve soldan görünümleri kareli tabloya işaretle, sistem 3D yapıyı otomatik inşa etsin!</p>
+                            <h2 class="font-bold text-sm md:text-lg text-slate-900">2D → 3D Otomatik Model Oluşturucu</h2>
+                            <p class="text-[11px] md:text-xs text-slate-500 hidden sm:block">Önden, arkadan, sağdan ve soldan görünümleri kareli tabloya işaretle, sistem 3D yapıyı otomatik inşa etsin!</p>
                         </div>
                     </div>
-                    <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold">Kapat ✕</button>
+                    <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold shrink-0">Kapat ✕</button>
                 </div>
 
                 <!-- 4 Yön 5x5 Izgara Alanı -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
-                    <div class="notebook-grid p-3 rounded-2xl border-2 border-rose-200 flex flex-col items-center">
-                        <span class="text-xs font-extrabold bg-rose-600 text-white px-3 py-0.5 rounded-full mb-2">1. Önden Görünüm</span>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-5">
+                    <div class="notebook-grid p-2.5 sm:p-3 rounded-2xl border-2 border-rose-200 flex flex-col items-center">
+                        <span class="text-[11px] sm:text-xs font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-full mb-2">1. Önden</span>
                         <div id="grid-input-front" class="grid grid-cols-5 gap-1"></div>
-                        <span class="text-[10px] text-slate-500 mt-1.5">Alt satır = Zemin kat</span>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Alt satır = Zemin</span>
                     </div>
 
-                    <div class="notebook-grid p-3 rounded-2xl border-2 border-purple-200 flex flex-col items-center">
-                        <span class="text-xs font-extrabold bg-purple-600 text-white px-3 py-0.5 rounded-full mb-2">2. Arkadan Görünüm</span>
+                    <div class="notebook-grid p-2.5 sm:p-3 rounded-2xl border-2 border-purple-200 flex flex-col items-center">
+                        <span class="text-[11px] sm:text-xs font-extrabold bg-purple-600 text-white px-2.5 py-0.5 rounded-full mb-2">2. Arkadan</span>
                         <div id="grid-input-back" class="grid grid-cols-5 gap-1"></div>
-                        <span class="text-[10px] text-slate-500 mt-1.5">Arka cephe hizası</span>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Arka cephe</span>
                     </div>
 
-                    <div class="notebook-grid p-3 rounded-2xl border-2 border-emerald-200 flex flex-col items-center">
-                        <span class="text-xs font-extrabold bg-emerald-600 text-white px-3 py-0.5 rounded-full mb-2">3. Sağdan Görünüm</span>
+                    <div class="notebook-grid p-2.5 sm:p-3 rounded-2xl border-2 border-emerald-200 flex flex-col items-center">
+                        <span class="text-[11px] sm:text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full mb-2">3. Sağdan</span>
                         <div id="grid-input-right" class="grid grid-cols-5 gap-1"></div>
-                        <span class="text-[10px] text-slate-500 mt-1.5">Sağ yan profil</span>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Sağ profil</span>
                     </div>
 
-                    <div class="notebook-grid p-3 rounded-2xl border-2 border-amber-200 flex flex-col items-center">
-                        <span class="text-xs font-extrabold bg-amber-600 text-white px-3 py-0.5 rounded-full mb-2">4. Soldan Görünüm</span>
+                    <div class="notebook-grid p-2.5 sm:p-3 rounded-2xl border-2 border-amber-200 flex flex-col items-center">
+                        <span class="text-[11px] sm:text-xs font-extrabold bg-amber-600 text-white px-2.5 py-0.5 rounded-full mb-2">4. Soldan</span>
                         <div id="grid-input-left" class="grid grid-cols-5 gap-1"></div>
-                        <span class="text-[10px] text-slate-500 mt-1.5">Sol yan profil</span>
+                        <span class="text-[10px] text-slate-500 mt-1.5">Sol profil</span>
                     </div>
                 </div>
 
                 <div id="builder-msg" class="hidden p-2.5 rounded-xl text-center text-xs font-bold mb-3"></div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex gap-2">
-                        <button onclick="fillSample2DBuilder()" class="px-4 py-2.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-xl text-xs font-bold transition">
-                            <i class="fa-solid fa-sparkles mr-1"></i> Örnek Şablon Doldur
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                    <div class="grid grid-cols-2 sm:flex gap-2">
+                        <button onclick="fillSample2DBuilder()" class="px-3 py-2.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-sparkles mr-1"></i> Örnek Şablon
                         </button>
-                        <button onclick="reset2DBuilderGrids()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition">
-                            <i class="fa-solid fa-eraser mr-1"></i> Izgaraları Temizle
+                        <button onclick="reset2DBuilderGrids()" class="px-3 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-eraser mr-1"></i> Temizle
                         </button>
                     </div>
-                    <button onclick="build3DFrom2DViews()" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-extrabold text-sm shadow-lg transition flex items-center gap-2">
-                        <i class="fa-solid fa-cubes"></i> 3D Modeli Otomatik Oluştur!
+                    <button onclick="build3DFrom2DViews()" class="px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cubes"></i> 3D Modeli Oluştur!
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- OTOMATİK ANİMASYONLU KONU ANLATIM VİDEOSU -->
-        <div id="view-video" class="absolute inset-0 bg-slate-950/95 z-30 hidden flex flex-col p-4 md:p-6">
-            <div id="video-fullscreen-wrapper" class="max-w-5xl mx-auto w-full flex-1 bg-white text-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col border-4 border-indigo-500/40">
+        <div id="view-video" class="absolute inset-0 bg-slate-950/95 z-40 hidden flex flex-col p-2.5 md:p-6">
+            <div id="video-fullscreen-wrapper" class="max-w-5xl mx-auto w-full flex-1 bg-white text-slate-800 rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden flex flex-col border-2 md:border-4 border-indigo-500/40">
                 
-                <div class="bg-slate-900 text-white px-6 py-3.5 flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-3">
-                        <span class="font-black text-indigo-400 text-base">seda öğretmen.</span>
-                        <span class="bg-rose-600 px-3 py-0.5 rounded-full text-xs font-bold flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> OTOMATİK DERS VİDEOSU
-                        </span>
-                        <h2 class="hidden md:block font-bold text-sm text-slate-200">Cisimlerin Farklı Yönlerden Görünümleri</h2>
-                    </div>
+                <div class="bg-slate-900 text-white px-3 md:px-6 py-2.5 md:py-3.5 flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2">
-                        <button id="btn-autoplay-toggle" onclick="toggleAutoPlay()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-forward"></i> Otomatik Geçiş: Açık
+                        <span class="font-black text-indigo-400 text-sm md:text-base">seda öğretmen.</span>
+                        <span class="bg-rose-600 px-2.5 py-0.5 rounded-full text-[10px] md:text-xs font-bold flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> DERS VİDEOSU
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="btn-autoplay-toggle" onclick="toggleAutoPlay()" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-[11px] md:text-xs font-bold flex items-center gap-1 transition">
+                            <i class="fa-solid fa-forward"></i> <span class="hidden sm:inline">Otomatik:</span> Açık
                         </button>
-                        <button onclick="toggleFullscreenVideo()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                        <button onclick="toggleFullscreenVideo()" class="hidden sm:flex px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold items-center gap-1.5 transition">
                             <i class="fa-solid fa-expand"></i> Tam Ekran
                         </button>
-                        <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold transition">
+                        <button onclick="switchTab('studio')" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold transition">
                             Kapat ✕
                         </button>
                     </div>
                 </div>
 
-                <div class="bg-slate-800 px-6 py-2 flex items-center gap-1.5 shrink-0" id="video-progress-bar"></div>
-                <div class="flex-1 notebook-grid relative p-6 flex flex-col md:flex-row items-center justify-around gap-6 overflow-y-auto" id="anim-stage"></div>
+                <div class="bg-slate-800 px-4 md:px-6 py-2 flex items-center gap-1.5 shrink-0" id="video-progress-bar"></div>
+                <div class="flex-1 notebook-grid relative p-4 md:p-6 flex flex-col md:flex-row items-center justify-around gap-4 md:gap-6 overflow-y-auto" id="anim-stage"></div>
 
-                <div class="bg-slate-900 text-white px-6 py-4 shrink-0 border-t border-slate-800">
-                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span id="anim-scene-badge" class="text-xs font-bold bg-indigo-600 px-2.5 py-0.5 rounded-full">Sahne 1 / 6</span>
-                                <span id="voice-indicator" class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-volume-high mr-1"></i> Sesli Anlatım Oynatılıyor...</span>
+                <div class="bg-slate-900 text-white px-4 md:px-6 py-3 md:py-4 shrink-0 border-t border-slate-800">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                        <div class="flex-1 text-center md:text-left">
+                            <div class="flex items-center justify-center md:justify-start gap-2 mb-1">
+                                <span id="anim-scene-badge" class="text-[11px] font-bold bg-indigo-600 px-2.5 py-0.5 rounded-full">Sahne 1 / 6</span>
+                                <span id="voice-indicator" class="text-[11px] text-emerald-400 font-semibold"><i class="fa-solid fa-volume-high mr-1"></i> Sesli Anlatım</span>
                             </div>
-                            <p id="anim-subtitle" class="text-sm md:text-base font-medium text-slate-100 leading-snug"></p>
+                            <p id="anim-subtitle" class="text-xs md:text-base font-medium text-slate-100 leading-snug"></p>
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="prevAnimScene()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold">
-                                <i class="fa-solid fa-backward-step mr-1"></i> Önceki
+                            <button onclick="prevAnimScene()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold">
+                                <i class="fa-solid fa-backward-step"></i>
                             </button>
-                            <button id="btn-pause-resume" onclick="togglePauseVideo()" class="px-4 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-xl text-xs font-bold">
+                            <button id="btn-pause-resume" onclick="togglePauseVideo()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 rounded-xl text-xs font-bold">
                                 <i class="fa-solid fa-pause mr-1"></i> Duraklat
                             </button>
-                            <button onclick="nextAnimScene()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold">
+                            <button onclick="nextAnimScene()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold">
                                 Sonraki <i class="fa-solid fa-forward-step ml-1"></i>
                             </button>
                         </div>
@@ -379,27 +396,26 @@
         </div>
 
         <!-- GÖRSEL ŞIKLI GÖRÜNÜM TESTİ (QUIZ) -->
-        <div id="view-quiz" class="absolute inset-0 bg-slate-950/95 z-30 hidden flex items-center justify-center p-4 overflow-y-auto">
-            <div class="max-w-3xl w-full bg-white text-slate-800 rounded-3xl p-6 md:p-7 shadow-2xl my-auto">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-                    <div class="flex items-center gap-2.5">
-                        <span class="font-black text-indigo-600 text-lg">seda öğretmen.</span>
-                        <span class="text-slate-300">|</span>
+        <div id="view-quiz" class="absolute inset-0 bg-slate-950/95 z-40 hidden flex items-start md:items-center justify-center p-3 md:p-4 overflow-y-auto">
+            <div class="max-w-3xl w-full bg-white text-slate-800 rounded-3xl p-4 sm:p-6 md:p-7 shadow-2xl my-auto">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4 gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-indigo-600 text-base md:text-lg">seda öğretmen.</span>
+                        <span class="text-slate-300 hidden sm:inline">|</span>
                         <div>
-                            <h2 class="font-bold text-base md:text-lg text-slate-900">Görsel Görünüm Kazanım Testi</h2>
-                            <p class="text-xs text-slate-500">3D şekli incele ve doğru 2D renkli görünüm kartını seç!</p>
+                            <h2 class="font-bold text-sm md:text-lg text-slate-900">Görsel Görünüm Testi</h2>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="bg-amber-100 text-amber-900 font-extrabold text-xs px-3 py-1.5 rounded-xl border border-amber-300">Puan: <span id="quiz-score">0</span></span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="bg-amber-100 text-amber-900 font-extrabold text-xs px-2.5 py-1.5 rounded-xl border border-amber-300">Puan: <span id="quiz-score">0</span></span>
                         <button onclick="switchTab('studio')" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold">Dön</button>
                     </div>
                 </div>
 
-                <div class="flex flex-col md:flex-row items-center gap-5 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-4">
-                    <div class="notebook-grid border-2 border-indigo-200 rounded-2xl p-3 flex flex-col items-center justify-center shrink-0 shadow-inner bg-white">
+                <div class="flex flex-col md:flex-row items-center gap-4 bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-200 mb-4">
+                    <div class="notebook-grid border-2 border-indigo-200 rounded-2xl p-2.5 flex flex-col items-center justify-center shrink-0 shadow-inner bg-white">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">3D Yapı Modeli</span>
-                        <svg id="quiz-3d-svg" width="160" height="145" viewBox="0 0 180 165"></svg>
+                        <svg id="quiz-3d-svg" width="145" height="130" viewBox="0 0 180 165"></svg>
                         <div class="flex gap-3 text-[10px] font-bold mt-1">
                             <span class="text-rose-600">↙ Ön</span>
                             <span class="text-sky-600">↓ Üst</span>
@@ -408,15 +424,15 @@
                     </div>
                     <div class="flex-1 text-center md:text-left">
                         <span id="quiz-q-badge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-2"></span>
-                        <p id="quiz-q-title" class="font-bold text-base md:text-lg text-slate-900 leading-snug"></p>
-                        <p class="text-xs text-slate-500 mt-1.5">İpucu: Ok yönünden bakıldığında en önde görünen renkli küp yüzeylerine dikkat et.</p>
+                        <p id="quiz-q-title" class="font-bold text-sm sm:text-base md:text-lg text-slate-900 leading-snug"></p>
+                        <p class="text-[11px] sm:text-xs text-slate-500 mt-1.5">İpucu: Ok yönünden bakıldığında en önde görünen renkli küp yüzeylerine dikkat et.</p>
                     </div>
                 </div>
 
-                <div id="quiz-options" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4"></div>
+                <div id="quiz-options" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mb-4"></div>
 
-                <div id="quiz-result-msg" class="hidden p-3 rounded-xl text-center font-bold text-sm mb-3"></div>
-                <button onclick="generateQuizQuestion()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm shadow transition">
+                <div id="quiz-result-msg" class="hidden p-2.5 rounded-xl text-center font-bold text-xs sm:text-sm mb-3"></div>
+                <button onclick="generateQuizQuestion()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-xs sm:text-sm shadow transition">
                     Sonraki Görsel Soruyu Getir <i class="fa-solid fa-arrow-right ml-1"></i>
                 </button>
             </div>
@@ -424,7 +440,39 @@
     </div>
 
     <script>
-        // --- 0. API KEY KONTROL SİSTEMİ ---
+        // --- 0. MOBİL ÇEKMECE KONTROLÜ ---
+        let activeMobileDrawer = null;
+
+        function toggleMobileDrawer(side) {
+            const leftEl = document.getElementById('left-drawer');
+            const rightEl = document.getElementById('right-drawer');
+            const btnLeft = document.getElementById('mob-btn-left');
+            const btnRight = document.getElementById('mob-btn-right');
+
+            if (activeMobileDrawer === side) {
+                leftEl.classList.add('hidden');
+                rightEl.classList.add('hidden');
+                activeMobileDrawer = null;
+                btnLeft.classList.remove('ring-2', 'ring-indigo-400');
+                btnRight.classList.remove('ring-2', 'ring-emerald-300');
+            } else {
+                leftEl.classList.add('hidden');
+                rightEl.classList.add('hidden');
+                btnLeft.classList.remove('ring-2', 'ring-indigo-400');
+                btnRight.classList.remove('ring-2', 'ring-emerald-300');
+
+                if (side === 'left') {
+                    leftEl.classList.remove('hidden');
+                    btnLeft.classList.add('ring-2', 'ring-indigo-400');
+                } else {
+                    rightEl.classList.remove('hidden');
+                    btnRight.classList.add('ring-2', 'ring-emerald-300');
+                }
+                activeMobileDrawer = side;
+            }
+        }
+
+        // --- 1. API KEY KONTROL SİSTEMİ ---
         let isAuthenticated = false;
 
         function verifyApiKey() {
@@ -448,7 +496,7 @@
             }
         }
 
-        // --- 1. THREE.JS & ORBITCONTROLS ---
+        // --- 2. THREE.JS & ORBITCONTROLS ---
         let scene, camera, renderer, controls;
         let cubes = [];
         let undoStack = [];
@@ -472,6 +520,7 @@
 
             renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.shadowMap.enabled = true;
             container.appendChild(renderer.domElement);
 
@@ -588,7 +637,7 @@
         function handlePointerUp(e) {
             if (isDrawMode || !isAuthenticated) return;
             const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-            if (dist >= 6) return;
+            if (dist >= 8) return;
 
             mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
             mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -679,9 +728,12 @@
             else camera.position.set(7, 7, 9);
             controls.update();
             if (dir !== 'iso') setProjectionDir(dir);
+            if (window.innerWidth < 768 && activeMobileDrawer === 'left') {
+                toggleMobileDrawer('left');
+            }
         }
 
-        // --- 2. GENİŞLETİLMİŞ HAZIR MODELLER ---
+        // --- 3. GENİŞLETİLMİŞ HAZIR MODELLER ---
         const PRESET_MODELS = {
             seda_kule: [
                 {x:-1,y:0,z:0,color:'#f43f5e'}, {x:0,y:0,z:0,color:'#f97316'}, {x:1,y:0,z:0,color:'#14b8a6'},
@@ -739,9 +791,12 @@
             const list = PRESET_MODELS[name] || PRESET_MODELS.seda_kule;
             list.forEach(item => createCubeMesh(item.x, item.y, item.z, item.color));
             updateStatsAndProjection();
+            if (!skipUndo && window.innerWidth < 768 && activeMobileDrawer === 'right') {
+                toggleMobileDrawer('right');
+            }
         }
 
-        // --- 3. 2D GÖRÜNÜMLERDEN OTOMATİK 3D OLUŞTURUCU ---
+        // --- 4. 2D GÖRÜNÜMLERDEN OTOMATİK 3D OLUŞTURUCU ---
         const builderState = {
             front: Array.from({ length: 5 }, () => Array(5).fill(false)),
             back: Array.from({ length: 5 }, () => Array(5).fill(false)),
@@ -764,7 +819,7 @@
                     for (let c = 0; c < 5; c++) {
                         const cell = document.createElement('button');
                         cell.id = `bcell-${dir}-${r}-${c}`;
-                        cell.className = "w-7 h-7 rounded-md bg-white border border-slate-300 hover:border-indigo-400 transition";
+                        cell.className = "w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-white border border-slate-300 hover:border-indigo-400 transition";
                         cell.onclick = () => toggleBuilderCell(dir, r, c);
                         container.appendChild(cell);
                     }
@@ -783,9 +838,9 @@
                     for (let c = 0; c < 5; c++) {
                         const cell = document.getElementById(`bcell-${dir}-${r}-${c}`);
                         if (builderState[dir][r][c]) {
-                            cell.className = `w-7 h-7 rounded-md border shadow-sm transition ${builderColors[dir]}`;
+                            cell.className = `w-6 h-6 sm:w-7 sm:h-7 rounded-md border shadow-sm transition ${builderColors[dir]}`;
                         } else {
-                            cell.className = "w-7 h-7 rounded-md bg-white border border-slate-300 hover:border-indigo-400 transition";
+                            cell.className = "w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-white border border-slate-300 hover:border-indigo-400 transition";
                         }
                     }
                 }
@@ -870,7 +925,7 @@
             setCameraView('iso');
         }
 
-        // --- 4. CANLI 2D İZDÜŞÜM HESAPLAMA ---
+        // --- 5. CANLI 2D İZDÜŞÜM HESAPLAMA ---
         function setProjectionDir(dir) {
             projDirection = dir;
             const badge = document.getElementById('proj-title-badge');
@@ -951,7 +1006,7 @@
             }
         }
 
-        // --- 5. TAHTA KALEMİ ---
+        // --- 6. TAHTA KALEMİ ---
         let drawCanvas, drawCtx, drawing = false, penColor = '#ef4444';
 
         function initDrawCanvas() {
@@ -961,16 +1016,18 @@
 
             drawCanvas.addEventListener('pointerdown', e => {
                 if (!isDrawMode) return;
+                const rect = drawCanvas.getBoundingClientRect();
                 drawing = true;
                 drawCtx.beginPath();
-                drawCtx.moveTo(e.clientX, e.clientY - 64);
+                drawCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
             });
             drawCanvas.addEventListener('pointermove', e => {
                 if (!drawing || !isDrawMode) return;
+                const rect = drawCanvas.getBoundingClientRect();
                 drawCtx.strokeStyle = penColor;
                 drawCtx.lineWidth = 4;
                 drawCtx.lineCap = 'round';
-                drawCtx.lineTo(e.clientX, e.clientY - 64);
+                drawCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
                 drawCtx.stroke();
             });
             window.addEventListener('pointerup', () => drawing = false);
@@ -978,8 +1035,9 @@
 
         function resizeDrawCanvas() {
             if (!drawCanvas) return;
+            const headerH = window.innerWidth < 768 ? 56 : 64;
             drawCanvas.width = window.innerWidth;
-            drawCanvas.height = window.innerHeight - 64;
+            drawCanvas.height = window.innerHeight - headerH;
         }
 
         function toggleDrawMode() {
@@ -989,6 +1047,9 @@
                 drawCanvas.classList.remove('pointer-events-none');
                 btn.innerText = "Kalem: Açık";
                 btn.className = "px-3 py-1 bg-indigo-600 text-white rounded-lg text-xs font-bold transition";
+                if (window.innerWidth < 768 && activeMobileDrawer === 'left') {
+                    toggleMobileDrawer('left');
+                }
             } else {
                 drawCanvas.classList.add('pointer-events-none');
                 btn.innerText = "Kalem: Kapalı";
@@ -999,17 +1060,19 @@
         function setPenColor(c) { penColor = c; }
         function clearDrawing() { if (drawCtx) drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); }
 
-        // --- 6. SEKME YÖNETİMİ ---
+        // --- 7. SEKME YÖNETİMİ ---
         function switchTab(tab) {
             if (!isAuthenticated) return;
+            if (activeMobileDrawer) toggleMobileDrawer(activeMobileDrawer);
+
             document.getElementById('view-builder').classList.add('hidden');
             document.getElementById('view-video').classList.add('hidden');
             document.getElementById('view-quiz').classList.add('hidden');
 
             ['studio', 'builder', 'video', 'quiz'].forEach(t => {
-                document.getElementById('tab-' + t).className = "px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition";
+                document.getElementById('tab-' + t).className = "px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold text-xs md:text-sm flex items-center gap-1.5 transition whitespace-nowrap shrink-0";
             });
-            document.getElementById('tab-' + tab).className = "px-3 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition";
+            document.getElementById('tab-' + tab).className = "px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs md:text-sm flex items-center gap-1.5 shadow-md transition whitespace-nowrap shrink-0";
 
             if (tab === 'builder') {
                 document.getElementById('view-builder').classList.remove('hidden');
@@ -1028,7 +1091,7 @@
             }
         }
 
-        // --- 7. KONU ANLATIM VİDEOSU ---
+        // --- 8. KONU ANLATIM VİDEOSU ---
         const LESSON_SCENES = [
             {
                 title: "1. Farklı Yönlerden Bakış Nedir?",
@@ -1093,19 +1156,19 @@
             `).join('');
 
             const cellsHtml = s.grid.flat().map(val => {
-                if (val === 0) return `<div class="w-14 h-14 bg-slate-200/70 rounded-lg border border-slate-300"></div>`;
-                return `<div style="background:${s.color}" class="anim-cube w-14 h-14 rounded-lg border-2 border-slate-900/30 shadow-md flex items-center justify-center text-white font-black text-xl">${s.isCount ? val : ''}</div>`;
+                if (val === 0) return `<div class="w-11 h-11 md:w-14 md:h-14 bg-slate-200/70 rounded-lg border border-slate-300"></div>`;
+                return `<div style="background:${s.color}" class="anim-cube w-11 h-11 md:w-14 md:h-14 rounded-lg border-2 border-slate-900/30 shadow-md flex items-center justify-center text-white font-black text-lg md:text-xl">${s.isCount ? val : ''}</div>`;
             }).join('');
 
             document.getElementById('anim-stage').innerHTML = `
-                <div class="bg-white/95 p-6 rounded-3xl shadow-xl border-2 border-indigo-200 max-w-md text-center anim-badge">
-                    <span style="background:${s.color}" class="text-white text-xs font-black px-3 py-1 rounded-full uppercase">${s.dir}</span>
-                    <h3 class="text-xl font-black text-slate-900 mt-3 mb-2">${s.title}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">${s.text}</p>
+                <div class="bg-white/95 p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-xl border-2 border-indigo-200 max-w-md text-center anim-badge">
+                    <span style="background:${s.color}" class="text-white text-[11px] md:text-xs font-black px-3 py-1 rounded-full uppercase">${s.dir}</span>
+                    <h3 class="text-base md:text-xl font-black text-slate-900 mt-2.5 mb-1.5">${s.title}</h3>
+                    <p class="text-xs md:text-sm text-slate-600 leading-relaxed">${s.text}</p>
                 </div>
-                <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-slate-200 anim-proj">
-                    <div class="text-xs font-extrabold text-slate-400 uppercase text-center mb-3">2D İzdüşüm Tablosu</div>
-                    <div class="grid grid-cols-3 gap-2">${cellsHtml}</div>
+                <div class="bg-white p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-xl border-2 border-slate-200 anim-proj">
+                    <div class="text-[11px] md:text-xs font-extrabold text-slate-400 uppercase text-center mb-2.5">2D İzdüşüm Tablosu</div>
+                    <div class="grid grid-cols-3 gap-1.5 md:gap-2">${cellsHtml}</div>
                 </div>
             `;
 
@@ -1130,7 +1193,7 @@
         function prevAnimScene() { if (currentScene > 0) { currentScene--; renderAnimScene(); } }
         function toggleAutoPlay() {
             isAutoPlay = !isAutoPlay;
-            document.getElementById('btn-autoplay-toggle').innerHTML = `<i class="fa-solid fa-forward"></i> Otomatik Geçiş: ${isAutoPlay ? 'Açık' : 'Kapalı'}`;
+            document.getElementById('btn-autoplay-toggle').innerHTML = `<i class="fa-solid fa-forward"></i> <span class="hidden sm:inline">Otomatik:</span> ${isAutoPlay ? 'Açık' : 'Kapalı'}`;
         }
         function togglePauseVideo() {
             isPaused = !isPaused;
@@ -1143,7 +1206,7 @@
             else document.exitFullscreen();
         }
 
-        // --- 8. GÖRSEL KAZANIM TESTİ ---
+        // --- 9. GÖRSEL KAZANIM TESTİ ---
         let quizScore = 0;
 
         function generateQuizQuestion() {
@@ -1181,7 +1244,7 @@
 
             options.forEach((opt, idx) => {
                 const card = document.createElement('button');
-                card.className = "p-3 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 bg-slate-50 flex flex-col items-center transition";
+                card.className = "p-2.5 sm:p-3 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 bg-slate-50 flex flex-col items-center transition";
                 let gridHtml = '<div class="grid grid-cols-5 gap-0.5 my-2">';
                 for (let r = 0; r < 5; r++) {
                     for (let c = 0; c < 5; c++) {
@@ -1203,11 +1266,11 @@
                 quizScore += 10;
                 document.getElementById('quiz-score').innerText = quizScore;
                 btn.classList.add('border-emerald-500', 'bg-emerald-50');
-                msg.className = "p-3 rounded-xl text-center font-bold text-sm mb-3 bg-emerald-100 text-emerald-800";
+                msg.className = "p-2.5 rounded-xl text-center font-bold text-xs sm:text-sm mb-3 bg-emerald-100 text-emerald-800";
                 msg.innerText = "🎉 Tebrikler! Doğru görünümü buldun (+10 Puan).";
             } else {
                 btn.classList.add('border-rose-500', 'bg-rose-50');
-                msg.className = "p-3 rounded-xl text-center font-bold text-sm mb-3 bg-rose-100 text-rose-800";
+                msg.className = "p-2.5 rounded-xl text-center font-bold text-xs sm:text-sm mb-3 bg-rose-100 text-rose-800";
                 msg.innerText = "❌ Yanlış seçim. Bakış yönündeki en öndeki küpleri tekrar kontrol et!";
             }
         }
@@ -1229,7 +1292,7 @@
             svg.innerHTML = html;
         }
 
-        // --- 9. ARKA PLAN GİZLİ CMD DİNLEYİCİSİ ---
+        // --- 10. ARKA PLAN GİZLİ CMD DİNLEYİCİSİ ---
         let uyariSayaci = 0;
         const uyariMesajlari = [
             "⚠️ UYARI: YETKİSİZ ERİŞİM TESPİT EDİLDİ!",
@@ -1242,9 +1305,9 @@
         function cokusEkraniniGoster() {
             document.body.innerHTML = `
                 <div style="background:#050505; color:#ef4444; height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Consolas', monospace; text-align:center; padding:20px;">
-                    <i class="fa-solid fa-skull-crossbones" style="font-size:72px; margin-bottom:20px; color:#dc2626;"></i>
-                    <h1 style="font-size:48px; font-weight:900; margin:0 0 12px 0; letter-spacing:2px;">503 - SUNUCU ÇÖKTÜ</h1>
-                    <p style="font-size:18px; color:#94a3b8; max-width:520px;">Kritik sistem hatası: Hedef sunucu yanıt vermiyor. Bağlantı kesildi.</p>
+                    <i class="fa-solid fa-skull-crossbones" style="font-size:64px; margin-bottom:20px; color:#dc2626;"></i>
+                    <h1 style="font-size:36px; font-weight:900; margin:0 0 12px 0; letter-spacing:2px;">503 - SUNUCU ÇÖKTÜ</h1>
+                    <p style="font-size:16px; color:#94a3b8; max-width:520px;">Kritik sistem hatası: Hedef sunucu yanıt vermiyor. Bağlantı kesildi.</p>
                 </div>
             `;
         }
@@ -1261,18 +1324,19 @@
                     if (temizDurum === "SALDIRI") {
                         uyariSayaci++;
                         const box = document.createElement("div");
-                        const topPos = Math.floor(Math.random() * 82) + 4;
-                        const leftPos = Math.floor(Math.random() * 62) + 4;
+                        const topPos = Math.floor(Math.random() * 80) + 5;
+                        const leftPos = Math.floor(Math.random() * 50) + 5;
                         box.className = "shake-error";
                         box.style.cssText = `
                             position: fixed;
                             top: ${topPos}%;
                             left: ${leftPos}%;
+                            max-width: 85vw;
                             background: #dc2626;
                             color: #ffffff;
-                            padding: 14px 22px;
+                            padding: 12px 18px;
                             font-family: 'Consolas', monospace;
-                            font-size: 16px;
+                            font-size: 14px;
                             font-weight: 900;
                             z-index: 99999;
                             border: 3px solid #000000;
